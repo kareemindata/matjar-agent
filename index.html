@@ -74,6 +74,15 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 
 /* problem → answer */
 .pain{background:var(--soft)}
+.ktabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.ktabs button{font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:44px}
+.ktabs button[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.fit .ktabs button{border-color:var(--line);color:var(--ink)}
+.fit .ktabs button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.fitbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.fitbox .f h3{margin:0 0 6px}
+.fitcta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tile{height:58px;border-radius:10px;margin-bottom:6px;display:grid;place-items:center;font-size:26px;color:#fff;font-weight:800}
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
 .pair{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
 .pair s{display:block;color:var(--mute);text-decoration:none;margin-bottom:8px}
@@ -166,20 +175,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       </div>
       <p class="note">الإعداد ونقل منتجاتك علينا. من غير عقد، وتلغي في أي وقت.</p>
       <p class="note">جرّب قبل ما تشترك: اعمل متجر تجريبي بمنتجاتك، واطلب منه كأنك عميل، وأدِره من الداشبورد. ببلاش ومن غير تسجيل.</p>
+      <div class="ktabs" id="heroTabs" role="group" aria-label="شوف المتجر حسب نشاطك"></div>
     </div>
     <div class="stage" aria-label="شكل المتجر والمحادثة على الموبايل">
       <div class="phone">
         <div class="screen">
-          <div class="sbar">متجرك <span>اشتري ٢ والتالت هدية</span></div>
-          <div class="grid">
-            <div class="prod"><div class="bottle"></div><b>عطر عود ٥٠ مل</b><em>٤٥٠ ج</em></div>
-            <div class="prod"><div class="bottle"></div><b>عطر فريش ٣٠ مل</b><em>٣٢٠ ج</em></div>
-            <div class="prod"><div class="bottle"></div><b>مسك أبيض ١٠٠ مل</b><em>٦٥٠ ج</em></div>
-            <div class="prod"><div class="bottle"></div><b>معطّر جو</b><em>١٨٠ ج</em></div>
-          </div>
+          <div class="sbar"><span id="heroShop">متجرك</span> <span id="heroOffer">اشتري ٢ والتالت هدية</span></div>
+          <div class="grid" id="heroGrid"></div>
           <div class="chat">
-            <div class="msg me">عندكم حاجة ريحتها هادية للشغل؟</div>
-            <div class="msg ai">أكيد يا فندم، المسك الأبيض هادي ومناسب للشغل، وعليه دلوقتي عرض ٢+١. أضيفه للسلة؟</div>
+            <div class="msg me" id="heroQ"></div>
+            <div class="msg ai" id="heroA"></div>
           </div>
         </div>
       </div>
@@ -199,8 +204,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <section class="band" id="features">
   <div class="wrap">
     <h2>كل اللي المحل محتاجه، شغّال من أول يوم</h2>
-    <p>المميزات دي شغالة فعلًا عند محل عطور حقيقي في مصر، وبننقلها لمتجرك زي ما هي. <a href="demo.html">جرّبها بنفسك في الديمو</a>.</p>
+    <p>المميزات الأساسية شغالة فعلًا عند محل عطور حقيقي في مصر، والمميزات الجديدة (الخامات، الإضافات، البيع بالكمية، شركات الشحن) جاهزة ومتجرّبة. <a href="demo.html">جرّبها بنفسك في الديمو</a>.</p>
     <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band fit" id="fit" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>مميزات على مقاس نشاطك</h2>
+    <p style="color:var(--mute);margin:8px 0 0">بتختار نوع نشاطك، والبرنامج بيجهّز الأقسام ومواصفات المنتجات والمميزات المناسبة. وأي ميزة تقدر تفتحها أو تقفلها بزرار.</p>
+    <div class="ktabs" id="fitTabs" role="group" aria-label="اختار نشاطك"></div>
+    <div class="fitbox" id="fitBox"></div>
+    <div class="fitcta"><a class="btn go" id="fitDemo" href="demo.html">جرّب الديمو</a><a class="btn ghost" href="#join" id="fitJoin">ابدأ أول شهر مجانًا</a></div>
   </div>
 </section>
 
@@ -259,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="two">
         <label for="kind">بتبيع إيه؟
           <select id="kind">
-            <option>عطور ومستحضرات</option><option>ملابس وأحذية</option><option>أكل ومخبوزات</option><option>إكسسوارات وهدايا</option><option>إلكترونيات</option><option>حاجة تانية</option>
+            <option value="fragrance">عطور وبخور</option><option value="clothes">ملابس وأحذية</option><option value="food">أكل وحلويات</option><option value="electronics">إلكترونيات وقطع غيار</option><option value="beauty">تجميل وعناية</option><option value="other">حاجة تانية</option>
           </select>
         </label>
         <label for="plan">الباقة اللي تناسبك
@@ -329,7 +344,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     ["truck","شحن ودفع وتتبّع","أسعار شحن لكل محافظة، كاش أو إنستاباي أو فودافون كاش، ولينك تتبّع لكل طلب، وطلبات التليفون بتتسجل من الداشبورد."],
     ["gift","عروض وأكواد وكروت هدايا","اشتري ٢ والتالت هدية، شحن مجاني، أكواد خصم، وكروت هدايا بتتفعّل من الداشبورد. كل عرض يشتغل ويقف بزرار."],
     ["star","برنامج ولاء وتصنيف العملاء","نقاط وهدايا للعملاء، وتصنيف تلقائي: VIP ووفي ومتكرر ومهتم، بقواعد واضحة، وعرض مخصوص لكل فئة."],
-    ["box","مخزون وفروع ومكوّنات","أكتر من فرع ومخزن، وتحويل وتسوية بينهم. ولو منتجك بيتعمل من مكونات (زجاجة، زيت، علبة) بتتخصم لوحدها مع كل بيعة."],
+    ["box","مخزون وفروع وخامات","أكتر من فرع ومخزن، وتحويل وتسوية بينهم. ولو منتجك بيتعمل من خامات (دقيق وعلب، قماش وزراير، زيت وزجاج) المتاح منه بيتحسب لوحده من أقل خامة، وبتتخصم مع كل بيعة."],
+    ["gift","إضافات بسعرها","تغليف هدية، صوص زيادة، ضمان إضافي، تركيب. العميل يختارها مع المنتج، وسعرها بيتحسب على السيرفر، ولو بتستهلك خامة بتتخصم معاها."],
+    ["chart","البيع بالكمية","جبنة بالجرام، قماش بالمتر، مسامير بالعدد. العميل يكتب الكمية والسعر يطلع لوحده، والمتجر مابيعرضش أكتر من الموجود."],
+    ["store","مواصفات وفلاتر واستيراد Excel","خانات مواصفات على مقاس منتجاتك (الخامة، المقاس، الضمان...)، والعميل يفلتر بيها، والمساعد الذكي يدوّر بيها. وتنزّل منتجاتك كلها من شيت Excel مرة واحدة."],
+    ["truck","شركات الشحن وتتبّع الشحنة","اختار شركات الشحن حسب تخصصها (دفع عند الاستلام، نفس اليوم، القرى، دولي، تبريد)، وشركة لكل منطقة، والعميل يتابع شحنته برقمها. ولو الشركة بتبعت تحديثات، الطلب بيتقفل لوحده لما يتسلّم."],
     ["camera","مشتريات ومصروفات","أوامر شراء من الموردين، وفواتير المورّد بالتصوير تدخل المخزون لوحدها، وسند مصروفات، ومطابقة الحسابات."],
     ["chart","تقارير المبيعات","مبيعات كل يوم وكل منتج وكل محافظة، وإيه اللي بيتباع أكتر، وتوصيات بالأرقام."],
     ["chat","ما بعد البيع وخدمة العملاء","شكاوى ومرتجعات بحالات واضحة، وسياسة مرتجعات منشورة، ومتابعة لحد ما المشكلة تتقفل."],
@@ -359,9 +378,55 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     ["المساعد الذكي ممكن يرد غلط على عميل؟","هو بيجهّز الرد، والموظف بيراجعه قبل ما يتبعت. وما بيردش لوحده على أي محادثة غير لما الموظف يشغّله فيها، وأي موظف يقدر يستلم المحادثة منه في أي وقت."],
     ["بيانات عملائي في أمان؟","بيانات العملاء بتتخزن مشفّرة، وكل موظف بيشوف بس اللي صلاحيته تسمح بيه، وفيه نسخة احتياطية يومية بتتفحص بعد ما تتعمل. وبياناتك ملكك، تقدر تاخدها معاك في أي وقت."],
     ["لو عايز ألغي؟","مفيش عقد. تلغي في أي وقت، ومش هتدفع الشهر اللي بعده."],
-    ["بتشتغلوا مع أي نوع محلات؟","المميزات اتبنت الأول لمحل عطور، وبتنفع لأي محل بيبيع منتجات بأحجام أو ألوان: ملابس، أكل، هدايا، إكسسوارات وغيرها."]
+    ["بتشتغلوا مع أي نوع محلات؟","أيوه. بتختار نوع نشاطك (عطور، ملابس، أكل، إلكترونيات، تجميل، أو غيرهم) والبرنامج بيجهّز الأقسام ومواصفات المنتجات والمميزات المناسبة ليك، وأي ميزة تقدر تفتحها أو تقفلها بنفسك."]
   ];
   document.getElementById("qa").insertAdjacentHTML("beforeend", qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(""));
+
+  // ---- by business type: the hero phone, and «مميزات على مقاس نشاطك» ----
+  const KINDS = {
+    clothes: {label:"ملابس", shop:"بوتيك ليلى", offer:"شحن مجاني فوق ٨٠٠ ج", tiles:[["👕","تيشيرت قطن","٢٥٠ ج"],["👖","جينز مستقيم","٥٥٠ ج"],["👗","فستان صيفي","٦٩٠ ج"],["🧥","هودي شتوي","٦٢٠ ج"]],
+      q:"عندكم قميص كتان مقاس L؟", a:"أيوه يا فندم، القميص الكتان متاح مقاس L بـ٤٥٠ ج، وعليه تغليف هدية بـ٢٠ ج لو حابب. أضيفه للسلة؟",
+      fit:[["المقاسات والخامات","كل منتج بمقاساته ومخزون لكل مقاس، والعميل يفلتر بالخامة (قطن، كتان، جينز)."],["إضافات","تغليف هدية أو كارت إهداء بسعرهم."],["شحن الطرود والدفع عند الاستلام","شركات توصيل المتاجر، وشركة للقرى والمناطق البعيدة، والعميل يتابع شحنته."],["استيراد Excel","نزّل كل موديلاتك ومقاساتها من شيت واحد."]]},
+    food: {label:"أكل وحلويات", shop:"حلواني السعادة", offer:"توصيل في نفس اليوم", tiles:[["🍰","كيكة شوكولاتة","٢٥٠ ج"],["🥮","كحك بالكيلو","٣٤٠ ج"],["🧀","جبنة رومي","١٨٠ ج / كيلو"],["🎁","علبة هدايا","٥٥٠ ج"]],
+      q:"عايز ٧٥٠ جرام جبنة رومي، بكام؟", a:"٧٥٠ جرام جبنة رومي بـ١٣٥ ج. تحب نضيف علبة هدية بـ٣٠ ج؟ والتوصيل النهارده لو الطلب قبل ٥.",
+      fit:[["الخامات","الكيكة بتتعمل من دقيق وسكر وعلب، والمتاح بيتحسب لوحده من أقل خامة، وبتتخصم مع كل طلب."],["البيع بالكمية","العميل يختار ٧٥٠ جرام أو ٢ كيلو، والسعر يطلع لوحده."],["إضافات","صوص زيادة، شمع، علبة هدية."],["توصيل نفس اليوم والتبريد","مندوب المحل أو شركة تبريد، وشركة لكل منطقة."]]},
+    fragrance: {label:"عطور", shop:"عطور الياسمين", offer:"اشتري ٢ والتالت هدية", tiles:[["🧴","عود ملكي ٥٠ مل","٤٥٠ ج"],["🌸","مسك الورد","٤٠٠ ج"],["🍋","فريش صيفي","٣٥٠ ج"],["🪔","بخور عود","١٥٠ ج"]],
+      q:"عايز حاجة شبه العود بس فيها ورد", a:"جرّب «مسك الورد»: قلبه ورد وياسمين وقاعدته مسك، وقريب من العود الملكي. ٥٠ مل بـ٤٠٠ ج، وعليه عرض ٢+١.",
+      fit:[["هرم العطر","النوتات العليا والقلب والأساسية بتظهر في صفحة المنتج، والعميل يدوّر بالنوتة."],["عطور شبيهة في الريحة","المقترحات بتترتب بالنوتات المشتركة، مش بالقسم بس."],["حاسبة تركيبة العطر","حجم الزجاجة ونسبة الزيت، والزيت والكحول والزجاجة بيتحسبوا ويتخصموا لوحدهم."],["البيع بالجرام والتولة","زيت عطري بالكمية اللي العميل يحددها، وتحضير بتركيز مخصوص في طلبات التليفون."]]},
+    electronics: {label:"إلكترونيات", shop:"تك ستور", offer:"ضمان سنة على كل الأجهزة", tiles:[["🎧","سماعة بلوتوث","٨٥٠ ج"],["🔌","شاحن سريع","٣٢٠ ج"],["⌚","ساعة ذكية","١٬٤٥٠ ج"],["🔋","باور بانك","٦٥٠ ج"]],
+      q:"الشاحن ده يشتغل مع آيفون 15؟", a:"أيوه، الشاحن السريع USB-C يشتغل مع آيفون 15، وعليه ضمان سنة. وتقدر تضيف سنة ضمان إضافية بـ١٥٠ ج.",
+      fit:[["المواصفات والتوافق","الماركة والموديل والضمان والتوافق، والمساعد الذكي بيدوّر بيهم."],["إضافات","ضمان إضافي، تركيب، كابل زيادة، كل واحدة بسعرها."],["قطع الغيار بالعدد","مسامير وكابلات بالعدد أو بالمتر بالكمية اللي العميل يحددها."],["الشحن والتتبّع","شركات الطرود، وشحن الحاجات الكبيرة، ورقم تتبّع لكل طلب."]]},
+    beauty: {label:"تجميل وعناية", shop:"جلو بيوتي", offer:"هدية مع أي طلب فوق ٥٠٠ ج", tiles:[["🧴","سيروم فيتامين C","٣٨٠ ج"],["💄","روج مطفي","٢٢٠ ج"],["🧼","غسول للبشرة الدهنية","٢٦٠ ج"],["☀️","واقي شمس","٣٤٠ ج"]],
+      q:"عندكم غسول للبشرة الدهنية؟", a:"أيوه، الغسول المناسب للبشرة الدهنية بـ٢٦٠ ج، ومعاه سيروم فيتامين C لو حابة روتين كامل. أضيفهم؟",
+      fit:[["نوع البشرة والمكونات","كل منتج بنوع البشرة ومكوناته وطريقة استخدامه، والعميل يفلتر بنوع البشرة."],["إضافات","تغليف هدية أو عينة إضافية."],["عروض للعملاء","هدية فوق مبلغ معيّن، وأكواد خصم لكل فئة عملاء."],["شحن الطرود","الدفع عند الاستلام، وتتبّع الشحنة برقمها."]]},
+    other: {label:"حاجة تانية", shop:"متجرك", offer:"عرض الأسبوع", tiles:[["📦","منتج أول","٢٠٠ ج"],["🎁","منتج تاني","٣٥٠ ج"],["🛍️","منتج تالت","١٥٠ ج"],["⭐","منتج رابع","٤٠٠ ج"]],
+      q:"المنتج ده متاح؟ والشحن لأسيوط بكام؟", a:"متاح يا فندم، والشحن لأسيوط بـ٨٠ ج ويوصل في ٢ لـ ٤ أيام. أسجّلك الطلب؟",
+      fit:[["مواصفات على مقاسك","اعمل خانات المواصفات اللي منتجاتك محتاجاها، وخلّي أي خانة فلتر في المتجر."],["خامات وإضافات وبيع بالكمية","افتح اللي يناسبك منهم بس من «نوع النشاط والمميزات»."],["شركات الشحن","اختار الشركات حسب تخصصها، وشركة لكل منطقة."],["استيراد Excel","كل منتجاتك من شيت واحد."]]}
+  };
+  const ORDER = ["clothes","food","fragrance","electronics","beauty","other"];
+  const DEMO_TYPE = {clothes:"clothes", food:"food", fragrance:"perfume", electronics:"electronics", beauty:"beauty", other:"other"};
+  const tabs = (sel) => ORDER.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === sel}">${KINDS[k].label}</button>`).join("");
+  const tileColors = ["#e9b44c","#6aa7e8","#9a72d6","#4fbf7d"];
+  function showHero(k) {
+    const d = KINDS[k];
+    document.getElementById("heroTabs").innerHTML = tabs(k);
+    document.getElementById("heroShop").textContent = d.shop;
+    document.getElementById("heroOffer").textContent = d.offer;
+    document.getElementById("heroGrid").innerHTML = d.tiles.map(([ic, n, pr], i) => `<div class="prod"><div class="tile" style="background:${tileColors[i]}" aria-hidden="true">${ic}</div><b>${n}</b><em>${pr}</em></div>`).join("");
+    document.getElementById("heroQ").textContent = d.q;
+    document.getElementById("heroA").textContent = d.a;
+  }
+  function showFit(k) {
+    const d = KINDS[k];
+    document.getElementById("fitTabs").innerHTML = tabs(k);
+    document.getElementById("fitBox").innerHTML = d.fit.map(([t, x]) => `<div class="f"><h3>${t}</h3><p>${x}</p></div>`).join("");
+    document.getElementById("fitDemo").href = "demo.html?type=" + DEMO_TYPE[k];
+    document.getElementById("fitDemo").textContent = "جرّب ديمو " + d.label;
+  }
+  function pick(k) { showHero(k); showFit(k); const sel = document.getElementById("kind"); if (sel) sel.value = k; }
+  document.getElementById("heroTabs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k); });
+  document.getElementById("fitTabs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k); });
+  pick("clothes");
 
   const $ = id => document.getElementById(id);
   const val = id => $(id).value.trim();
@@ -372,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     if (digits.length < 10) { $("err").textContent = "اكتب رقم موبايل صحيح عشان نكلمك."; return; }
     $("err").textContent = "";
     const plan = planSel.options[planSel.selectedIndex].text;
-    const text = ["طلب اشتراك في Matjar Agent", "الاسم: " + val("name"), "المحل: " + val("shop"), "الموبايل: " + val("phone"), val("city") ? "المحافظة: " + val("city") : "", "بيبيع: " + val("kind"), "الباقة: " + plan, val("note") ? "ملاحظة: " + val("note") : ""].filter(Boolean).join("\n");
+    const text = ["طلب اشتراك في Matjar Agent", "الاسم: " + val("name"), "المحل: " + val("shop"), "الموبايل: " + val("phone"), val("city") ? "المحافظة: " + val("city") : "", "بيبيع: " + $("kind").options[$("kind").selectedIndex].text, "الباقة: " + plan, val("note") ? "ملاحظة: " + val("note") : ""].filter(Boolean).join("\n");
     $("msg").textContent = text;
     const wa = $("wa");
     if (WHATSAPP) { wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); wa.style.display = ""; }
