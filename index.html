@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matjar Agent للمتاجر</title>
+<meta name="claude:search" content="صفحة تعريفية عربية لخدمة Matjar Agent: متجر أونلاين جاهز مع داشبورد إدارة ومساعد ذكي للرد على العملاء. فيها المميزات، خطوات الإعداد، الباقات وعرض الإطلاق، وفورم اشتراك. تصميم أخضر وأبيض بصورة موبايل لمتجر ومحادثة. Landing page, SaaS pricing page, e-commerce platform website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#0c0c0e,#eef3f0);--mute:light-dark(#4b5a52,#a9b8b0);--green:#1faa59;--deep:light-dark(#0f6b37,#0b3d21);--soft:light-dark(#eaf7ef,#14211a);--amber:#f0a020;--line:light-dark(#d9e6de,#24332b);--card:light-dark(#ffffff,#151d19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(32px,5.2vw,54px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;font:700 18px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.go{background:var(--amber);color:#1a1200}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;margin-inline-end:auto}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;font-style:normal}
+nav .links{display:flex;gap:20px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.9}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:820px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p{font-size:clamp(17px,1.6vw,20px);opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero .note{font-size:14px;opacity:.9;margin-top:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* phone mock-up */
+.stage{position:relative;display:flex;justify-content:center;padding-block:12px}
+.phone{width:min(300px,78vw);aspect-ratio:9/18.5;background:#0c0c0e;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #2a2f2c}
+.screen{height:100%;border-radius:32px;background:#f6faf7;color:#0c0c0e;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sbar{background:var(--deep);color:#fff;padding:14px 14px 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.sbar span{font-size:12px;font-weight:500;background:var(--amber);color:#1a1200;border-radius:999px;padding:2px 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.prod{background:#fff;border-radius:14px;padding:8px;box-shadow:0 1px 0 #dfe9e3}
+.prod b{display:block;font-size:12px}
+.prod em{font-style:normal;color:var(--deep);font-weight:700}
+.bottle{height:58px;border-radius:10px;margin-bottom:6px;background:linear-gradient(160deg,#fbe7b5,#e9b44c);position:relative}
+.bottle::after{content:"";position:absolute;inset:18% 34% 10%;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
+.prod:nth-child(2) .bottle{background:linear-gradient(160deg,#d7ecff,#6aa7e8)}
+.prod:nth-child(3) .bottle{background:linear-gradient(160deg,#e9d8ff,#9a72d6)}
+.prod:nth-child(4) .bottle{background:linear-gradient(160deg,#d6f5e1,#4fbf7d)}
+.chat{margin:auto 10px 10px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.msg{border-radius:12px;padding:7px 10px;margin:4px 0;max-width:88%}
+.me{background:#eef2f6;margin-inline-start:auto}
+.ai{background:#e3f6ea;border:1.5px solid var(--green)}
+.float{position:absolute;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
+.float b{display:block;font-size:20px}
+.f1{top:14%;inset-inline-start:0}
+.f2{bottom:12%;inset-inline-end:0}
+.f2 b{color:var(--green)}
+@media(max-width:420px){.float{display:none}}
+
+/* problem → answer */
+.pain{background:var(--soft)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.pair{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.pair s{display:block;color:var(--mute);text-decoration:none;margin-bottom:8px}
+.pair s::before{content:"قبل: ";font-weight:700}
+.pair strong::before{content:"مع Matjar Agent: ";color:var(--green)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.f{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.f .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--green);display:grid;place-items:center;margin-bottom:12px}
+.f .ic svg{width:26px;height:26px}
+.f p{color:var(--mute);margin:0;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+
+/* steps */
+.steps{background:var(--deep);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.st{position:relative;padding:22px 22px 22px;border-radius:18px;background:rgba(255,255,255,.08)}
+.st::before{counter-increment:s;content:counter(s,arabic-indic);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--amber);color:#1a1200;font-weight:700;font-size:22px;margin-bottom:12px}
+.st p{opacity:.9;margin:0}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.plan.top{border:2px solid var(--green);box-shadow:0 20px 40px -24px rgba(31,170,89,.6)}
+.plan .price{font-size:40px;font-weight:700;line-height:1;margin:6px 0 4px}
+.plan .price small{font-size:16px;font-weight:500;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+.plan li{padding:7px 0;border-bottom:1px dashed var(--line);padding-inline-start:28px;position:relative}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:16px;height:9px;border-inline-start:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.plan .btn{width:100%}
+.badge{align-self:flex-start;background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+
+/* offer */
+.offer{background:var(--amber);color:#1a1200}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.offer ul{margin:0;padding-inline-start:22px;font-size:18px}
+.offer li{margin:6px 0}
+.offer .btn{background:#0c0c0e;color:#fff}
+@media(max-width:760px){.offer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+.join .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--soft);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:16px}
+input,select,textarea{font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.out{display:none;background:var(--card);border:2px solid var(--green);border-radius:16px;padding:16px}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.6 inherit;font-family:inherit;margin:0 0 12px}
+.out .acts{display:flex;flex-wrap:wrap;gap:10px}
+.err{color:#c62828;font-size:15px;min-height:1.2em}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}
+details p{margin:8px 0 0;color:var(--mute)}
+footer{background:#0c0c0e;color:#cfd8d3;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>م</i>Matjar Agent</a>
+    <div class="links">
+      <a href="#features">المميزات</a>
+      <a href="#how">الإعداد</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">أسئلة</a>
+      <a href="demo.html">جرّب الديمو</a>
+    </div>
+    <a class="btn go" href="#join">ابدأ مجانًا</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>متجرك أونلاين، ورسايل عملائك متردّ عليها، من مكان واحد</h1>
+      <p>Matjar Agent بيديك متجر إلكتروني جاهز بالعربي، وداشبورد تدير منه الطلبات والمخزون والفروع، ومساعد ذكي بيجهّز الرد على عملاء ماسنجر وإنستجرام والموقع. موظفك بيراجع ويدوس «ابعت».</p>
+      <div class="cta">
+        <a class="btn go" href="#join">ابدأ أول شهر مجانًا</a>
+        <a class="btn ghost" href="demo.html">جرّب البرنامج بنفسك</a>
+      </div>
+      <p class="note">الإعداد ونقل منتجاتك علينا. من غير عقد، وتلغي في أي وقت.</p>
+      <p class="note">جرّب قبل ما تشترك: اعمل متجر تجريبي بمنتجاتك، واطلب منه كأنك عميل، وأدِره من الداشبورد. ببلاش ومن غير تسجيل.</p>
+    </div>
+    <div class="stage" aria-label="شكل المتجر والمحادثة على الموبايل">
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar">متجرك <span>اشتري ٢ والتالت هدية</span></div>
+          <div class="grid">
+            <div class="prod"><div class="bottle"></div><b>عطر عود ٥٠ مل</b><em>٤٥٠ ج</em></div>
+            <div class="prod"><div class="bottle"></div><b>عطر فريش ٣٠ مل</b><em>٣٢٠ ج</em></div>
+            <div class="prod"><div class="bottle"></div><b>مسك أبيض ١٠٠ مل</b><em>٦٥٠ ج</em></div>
+            <div class="prod"><div class="bottle"></div><b>معطّر جو</b><em>١٨٠ ج</em></div>
+          </div>
+          <div class="chat">
+            <div class="msg me">عندكم حاجة ريحتها هادية للشغل؟</div>
+            <div class="msg ai">أكيد يا فندم، المسك الأبيض هادي ومناسب للشغل، وعليه دلوقتي عرض ٢+١. أضيفه للسلة؟</div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1">طلب جديد<b>#١٠٢٤</b>اتأكد برقم الموبايل</div>
+      <div class="float f2">رد جاهز للموظف<b>ابعت ✓</b>ضغطة واحدة</div>
+    </div>
+  </div>
+</header>
+
+<section class="pain band">
+  <div class="wrap">
+    <h2>اللي بيضيّع بيع على أي محل، وإزاي بنحلّه</h2>
+    <div class="pairs" id="pairs"></div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>كل اللي المحل محتاجه، شغّال من أول يوم</h2>
+    <p>المميزات دي شغالة فعلًا عند محل عطور حقيقي في مصر، وبننقلها لمتجرك زي ما هي.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="steps band" id="how">
+  <div class="wrap">
+    <h2>الإعداد سهل: ٣ خطوات وإنت بتستقبل طلبات</h2>
+    <p>مش محتاج تفهم في البرمجة ولا تملا إعدادات معقدة. إحنا بنعمل الشغل التقيل.</p>
+    <div class="row">
+      <div class="st"><h3>ابعتلنا منتجاتك</h3><p>شيت Excel، أو صور ولستة أسعار، أو لينك صفحتك. بنرتّب الأقسام والأحجام والصور.</p></div>
+      <div class="st"><h3>بنجهّز متجرك</h3><p>بألوانك واسمك ودومينك، ومعاه الشحن لمناطقك وطرق الدفع اللي بتشتغل بيها.</p></div>
+      <div class="st"><h3>تبدأ تبيع</h3><p>نعلّمك إنت وموظفينك الداشبورد في جلسة واحدة، وكل موظف ياخد صلاحيته.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn go" href="demo.html">جرّب الإعداد بنفسك دلوقتي</a></p>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>باقات واضحة، ومن غير مصاريف مخفية</h2>
+    <p>الأسعار بالجنيه المصري في الشهر. تقدر تغيّر باقتك أو تلغي في أي وقت.</p>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="offer band" id="offer">
+  <div class="wrap">
+    <div>
+      <h2>عرض الإطلاق</h2>
+      <ul>
+        <li><strong>أول شهر مجانًا</strong> على أي باقة.</li>
+        <li><strong>الإعداد ونقل المنتجات علينا</strong>، مهما كان عددها.</li>
+        <li><strong>خصم ٢٠٪</strong> لو دفعت سنة مقدّم.</li>
+        <li>من غير عقد، وبياناتك ملكك وتاخدها معاك في أي وقت.</li>
+      </ul>
+    </div>
+    <div><a class="btn" href="#join">احجز مكان متجرك</a></div>
+  </div>
+</section>
+
+<section class="join band" id="join">
+  <div class="wrap">
+    <div>
+      <h2>ابدأ دلوقتي</h2>
+      <p>املا البيانات دي، وهنكلمك نتفق على الباقة ونبدأ الإعداد. مش هتدفع حاجة في أول شهر.</p>
+      <p>بياناتك بتستخدم بس عشان نتواصل معاك، ومش بتتشارك مع حد.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="name">اسمك<input id="name" autocomplete="name" required></label>
+        <label for="shop">اسم المحل<input id="shop" required></label>
+      </div>
+      <div class="two">
+        <label for="phone">رقم الموبايل (واتساب)<input id="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label for="city">المحافظة<input id="city" autocomplete="address-level1"></label>
+      </div>
+      <div class="two">
+        <label for="kind">بتبيع إيه؟
+          <select id="kind">
+            <option>عطور ومستحضرات</option><option>ملابس وأحذية</option><option>أكل ومخبوزات</option><option>إكسسوارات وهدايا</option><option>إلكترونيات</option><option>حاجة تانية</option>
+          </select>
+        </label>
+        <label for="plan">الباقة اللي تناسبك
+          <select id="plan"></select>
+        </label>
+      </div>
+      <label for="note">عايز تقولنا حاجة؟ (اختياري)<textarea id="note"></textarea></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn go" type="submit">ابعت طلب الاشتراك</button>
+      <div class="out" id="out" aria-live="polite">
+        <pre id="msg"></pre>
+        <div class="acts">
+          <a class="btn go" id="wa" href="#" rel="noopener">ابعتها على واتساب</a>
+          <button class="btn ghost" type="button" id="copy">انسخ الرسالة</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--soft)">
+  <div class="wrap" id="qa"><h2>أسئلة بتتسأل كتير</h2></div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>م</i>Matjar Agent</a>
+    <span>متجر أونلاين + داشبورد + مساعد ذكي، للمحلات في مصر.</span>
+    <a href="#join">ابدأ مجانًا</a>
+  </div>
+</footer>
+
+<script>
+{
+  // Fill in the WhatsApp number that receives sign-ups (country code, digits only, e.g. 2010…).
+  const WHATSAPP = "";
+
+  const ico = {
+    store:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    chat:'<path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4V7zM3 7l9 4 9-4M12 11v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    gift:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5-1s5 1 5 1zm0 0c1-3 5-3 5-1s-5 1-5 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    users:'<path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 010 7.5M18 15c2.5.5 4 2.5 4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+    star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    lock:'<rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
+    paint:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 004-4c0-4.5-4-8-9-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/>'
+  };
+
+  const pairs = [
+    ["الرسايل بتتأخر على ماسنجر وإنستجرام، والعميل بيبرد ويشتري من غيرك.","المساعد الذكي بيجهّز الرد في ثواني، والموظف بيراجعه ويبعته بضغطة."],
+    ["طلبات وهمية بأرقام غلط بتضيّع شحن ووقت.","الطلب مش بيتسجل غير بعد تأكيد رقم الموبايل أو الإيميل بكود."],
+    ["المخزون على ورق، ومش عارف الفرع ده فيه إيه.","كل فرع ومخزن له رصيده، والبيع بيخصم لوحده من المكان الصح."],
+    ["مش عارف مين أحسن عملائك ولا مين بطّل يشتري.","العملاء بيتصنفوا لوحدهم: VIP، وفي، متكرر، مهتم، عشان تبعتلهم العرض المناسب."]
+  ];
+  document.getElementById("pairs").innerHTML = pairs.map(([a,b]) => `<div class="pair"><s>${a}</s><strong>${b}</strong></div>`).join("");
+
+  const feats = [
+    ["store","متجر أونلاين بالعربي والإنجليزي","معمول للموبايل الأول، فيه الأقسام والأحجام والصور، وسلة وطلب في خطوات قليلة."],
+    ["chat","مساعد ذكي بيبيع معاك","بيعرف منتجاتك وأسعارك والعروض، وبيشوف سلة العميل، ويقترح. وأي موظف يقدر يستلم المحادثة منه في أي لحظة."],
+    ["users","صندوق رسايل واحد للفريق","ماسنجر وإنستجرام والموقع في مكان واحد. الذكاء الاصطناعي ما بيردش لوحده غير لما الموظف يشغّله."],
+    ["shield","طلبات حقيقية بس","تأكيد رقم الموبايل أو الإيميل قبل الطلب، وحماية من البوتات، والأسعار بتتحسب على السيرفر مش من المتصفح."],
+    ["gift","عروض بضغطة زرار","اشتري ٢ والتالت هدية، شحن مجاني، أكواد خصم. العرض يشتغل ويقف بزرار من الداشبورد."],
+    ["truck","شحن ودفع على مقاس مصر","أسعار شحن لكل محافظة ومنطقة، والمناطق البعيدة لوحدها. كاش عند الاستلام، أو إنستاباي، أو فودافون كاش."],
+    ["box","مخزون وفروع ومكوّنات","أكتر من فرع ومخزن. ولو منتجك بيتعمل من مكونات (زجاجة، زيت، علبة) بتتخصم لوحدها مع كل بيعة."],
+    ["camera","فواتير المشتريات بالتصوير","صوّر فاتورة المورّد، والبيانات تتقري وتدخل المخزون من غير ما تكتب."],
+    ["chart","تقارير ومرتجعات","تقرير مبيعات واضح، ومتابعة المرتجعات وما بعد البيع، وتقارير شغل الموديريتور."],
+    ["star","تصنيف العملاء تلقائي","VIP ووفي ومتكرر ومهتم، بقواعد واضحة. وتقدر تبعت عرض لكل فئة لوحدها."],
+    ["lock","صلاحيات وأمان","مدير ومبيعات وموديريتور ودعم، كل واحد يشوف اللي يخصه بس. بيانات العملاء مشفّرة، ونسخة احتياطية يومية بتتفحص."],
+    ["paint","شكل متجرك بإيدك","غيّر ألوان المتجر من الداشبورد، والنهاري والليلي شغالين."]
+  ];
+  document.getElementById("feat").innerHTML = feats.map(([i,t,d]) => `<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  const plans = [
+    {id:"start", name:"البداية", price:"٩٩٩", for:"لمحل بفرع واحد بيبدأ أونلاين", items:["متجر أونلاين بالعربي والإنجليزي","داشبورد الطلبات والعملاء","مخزون لفرع واحد","عروض وأكواد خصم","شحن ودفع كاش وتحويلات","موظفين اتنين"]},
+    {id:"grow", name:"النمو", price:"١٬٩٩٩", for:"لمحل بيستقبل رسايل كتير", top:true, items:["كل اللي في البداية","المساعد الذكي في المتجر","صندوق رسايل ماسنجر وإنستجرام","تصنيف العملاء وعروض لكل فئة","أكتر من فرع ومخزن","٥ موظفين"]},
+    {id:"pro", name:"السلاسل", price:"٣٬٤٩٩", for:"لسلسلة فروع وفريق كبير", items:["كل اللي في النمو","مكوّنات المنتجات وخصمها تلقائي","فواتير المشتريات بالتصوير","تقارير الموديريتور وما بعد البيع","موظفين من غير حد","متابعة أسبوعية معانا"]},
+    {id:"custom", name:"مخصص لمحلك", price:"من ٥٬٠٠٠", for:"لمحل محتاج مميزات معمولة على مقاس شغله", items:["كل اللي في السلاسل","مميزات جديدة بنبنيها مخصوص ليك","تعديلات كل شهر على حسب طلبك","استضافة ونسخ احتياطي علينا بالكامل","دعم سريع على واتساب","متابعة مباشرة مع المطوّر"]}
+  ];
+  document.getElementById("plans").innerHTML = plans.map(p => `<div class="plan${p.top?" top":""}">${p.top?'<span class="badge">الأكتر طلبًا</span>':""}<h3>${p.name}</h3><div class="price">${p.price} <small>ج / شهر</small></div><p style="color:var(--mute);margin:0">${p.for}</p><ul>${p.items.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${p.top?"go":"ghost"}" href="#join" data-plan="${p.id}">ابدأ الشهر المجاني</a></div>`).join("");
+
+  const planSel = document.getElementById("plan");
+  planSel.innerHTML = plans.map(p => `<option value="${p.id}">${p.name}، ${p.price} ج / شهر</option>`).join("") + '<option value="unsure">مش متأكد، ساعدوني أختار</option>';
+  planSel.value = "grow";
+  document.getElementById("plans").addEventListener("click", e => { const a = e.target.closest("[data-plan]"); if (a) planSel.value = a.dataset.plan; });
+
+  const qa = [
+    ["محتاج أفهم في البرمجة أو المواقع؟","لأ خالص. إنت بتبعتلنا المنتجات، وإحنا بنجهّز كل حاجة ونعلّمك الداشبورد في جلسة واحدة. كل الشاشات بالعربي وأزرارها كبيرة وواضحة."],
+    ["ينفع أستخدم الدومين بتاعي؟","أيوه. لو عندك دومين بنربطه بالمتجر، ولو معندكش بنساعدك تشتري واحد باسم محلك ويبقى ملكك."],
+    ["المساعد الذكي ممكن يرد غلط على عميل؟","هو بيجهّز الرد، والموظف بيراجعه قبل ما يتبعت. وما بيردش لوحده على أي محادثة غير لما الموظف يشغّله فيها، وأي موظف يقدر يستلم المحادثة منه في أي وقت."],
+    ["بيانات عملائي في أمان؟","بيانات العملاء بتتخزن مشفّرة، وكل موظف بيشوف بس اللي صلاحيته تسمح بيه، وفيه نسخة احتياطية يومية بتتفحص بعد ما تتعمل. وبياناتك ملكك، تقدر تاخدها معاك في أي وقت."],
+    ["لو عايز ألغي؟","مفيش عقد. تلغي في أي وقت، ومش هتدفع الشهر اللي بعده."],
+    ["بتشتغلوا مع أي نوع محلات؟","المميزات اتبنت الأول لمحل عطور، وبتنفع لأي محل بيبيع منتجات بأحجام أو ألوان: ملابس، أكل، هدايا، إكسسوارات وغيرها."]
+  ];
+  document.getElementById("qa").insertAdjacentHTML("beforeend", qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(""));
+
+  const $ = id => document.getElementById(id);
+  const val = id => $(id).value.trim();
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const digits = val("phone").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    if (!val("name") || !val("shop")) { $("err").textContent = "اكتب اسمك واسم المحل."; return; }
+    if (digits.length < 10) { $("err").textContent = "اكتب رقم موبايل صحيح عشان نكلمك."; return; }
+    $("err").textContent = "";
+    const plan = planSel.options[planSel.selectedIndex].text;
+    const text = ["طلب اشتراك في Matjar Agent", "الاسم: " + val("name"), "المحل: " + val("shop"), "الموبايل: " + val("phone"), val("city") ? "المحافظة: " + val("city") : "", "بيبيع: " + val("kind"), "الباقة: " + plan, val("note") ? "ملاحظة: " + val("note") : ""].filter(Boolean).join("\n");
+    $("msg").textContent = text;
+    const wa = $("wa");
+    if (WHATSAPP) { wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); wa.style.display = ""; }
+    else wa.style.display = "none";
+    $("out").classList.add("show");
+    $("out").scrollIntoView({block:"nearest"});
+  });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("msg").textContent); $("copy").textContent = "اتنسخت ✓"; }
+    catch { $("copy").textContent = "حدّد النص وانسخه يدوي"; }
+  });
+}
+</script>
+</body>
+</html>
