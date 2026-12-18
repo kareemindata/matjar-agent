@@ -165,7 +165,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <a href="#how">Setup</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="../demo.html">Try the demo</a>
+      <a href="demo.html">Try the demo</a>
     </div>
     <a class="lang" href="../" hreflang="ar" lang="ar">العربية</a>
     <a class="btn go" href="#join">Start free</a>
@@ -179,10 +179,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p>Matjar Agent gives you a ready-made online store in Arabic and English, a dashboard to run your orders, stock and branches, and an AI assistant that drafts replies to customers on Messenger, Instagram and your website. Your staff reviews each reply and taps “Send”.</p>
       <div class="cta">
         <a class="btn go" href="#join">Start your first month free</a>
-        <a class="btn ghost" href="../demo.html">Try it yourself</a>
+        <a class="btn ghost" href="demo.html">Try it yourself</a>
       </div>
       <p class="note">We handle the setup and move your products over. No contract, cancel any time.</p>
-      <p class="note">Try before you subscribe: build a sample store with your own products, order from it as a customer, and run it from the dashboard. Free, no sign-up. (The demo is in Arabic.)</p>
+      <p class="note">Try before you subscribe: build a sample store with your own products, order from it as a customer, and run it from the dashboard. Free, no sign-up.</p>
       <div class="ktabs" id="heroTabs" role="group" aria-label="See the store for your type of business"></div>
     </div>
     <div class="stage" aria-label="The store and a chat on a phone">
@@ -212,7 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <section class="band" id="features">
   <div class="wrap">
     <h2>Everything a shop needs, working from day one</h2>
-    <p>The core features already run at a real perfume shop in Egypt, and the new ones (raw materials, paid add-ons, selling by quantity, shipping companies) are built and tested. <a href="../demo.html">Try them yourself in the demo</a>.</p>
+    <p>The core features already run at a real perfume shop in Egypt, and the new ones (raw materials, paid add-ons, selling by quantity, shipping companies) are built and tested. <a href="demo.html">Try them yourself in the demo</a>.</p>
     <div class="feat" id="feat"></div>
   </div>
 </section>
@@ -223,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <p style="color:var(--mute);margin:8px 0 0">Choose your type of business and the system sets up the right categories, product details and features. You can turn any feature on or off with a button.</p>
     <div class="ktabs" id="fitTabs" role="group" aria-label="Choose your business"></div>
     <div class="fitbox" id="fitBox"></div>
-    <div class="fitcta"><a class="btn go" id="fitDemo" href="../demo.html">Try the demo</a><a class="btn ghost" href="#join" id="fitJoin">Start your first month free</a></div>
+    <div class="fitcta"><a class="btn go" id="fitDemo" href="demo.html">Try the demo</a><a class="btn ghost" href="#join" id="fitJoin">Start your first month free</a></div>
   </div>
 </section>
 
@@ -236,7 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="st"><h3>We build your store</h3><p>In your colors, with your name and domain, plus shipping to your areas and the payment methods you use.</p></div>
       <div class="st"><h3>You start selling</h3><p>We train you and your staff on the dashboard in one session, and each staff member gets their own permissions.</p></div>
     </div>
-    <p style="margin-top:24px"><a class="btn go" href="../demo.html">Try the setup yourself now</a></p>
+    <p style="margin-top:24px"><a class="btn go" href="demo.html">Try the setup yourself now</a></p>
   </div>
 </section>
 
@@ -429,7 +429,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     const d = KINDS[k];
     document.getElementById("fitTabs").innerHTML = tabs(k);
     document.getElementById("fitBox").innerHTML = d.fit.map(([t, x]) => `<div class="f"><h3>${t}</h3><p>${x}</p></div>`).join("");
-    document.getElementById("fitDemo").href = "../demo.html?type=" + DEMO_TYPE[k];
+    document.getElementById("fitDemo").href = "demo.html?type=" + DEMO_TYPE[k];
     document.getElementById("fitDemo").textContent = (k === "other" ? "Try the demo" : "Try the " + d.label.toLowerCase() + " demo");
   }
   function pick(k) { showHero(k); showFit(k); const sel = document.getElementById("kind"); if (sel) sel.value = k; }

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231faa59%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Matjar Agent: full demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f8f5;--ink:#0c0c0e;--mute:#55635b;--green:#1faa59;--deep:#0f6b37;--soft:#eaf7ef;--amber:#f0a020;--line:#d9e6de;--card:#fff;--red:#c62828;--p:#0f6b37;--a:#f0a020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",Tahoma,system-ui,sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.2}
+h2{font-size:24px}h3{font-size:18px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;text-decoration:none;background:var(--deep);color:#fff}
+.btn.go{background:var(--amber);color:#1a1200}
+.btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.red{background:#fdecea;color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mute{color:var(--mute)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--soft);color:var(--deep)}
+.hide{display:none!important}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+.top .in{max-width:1300px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--green);display:grid;place-items:center;font-style:normal}
+.demo-tag{background:var(--amber);color:#1a1200;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.tabs a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px;opacity:.85}
+.tabs a.on{background:rgba(255,255,255,.16);opacity:1}
+@media(max-width:700px){.top{position:static}.top .in{padding:8px 12px;gap:6px}.tabs{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow:auto}.tabs a{white-space:nowrap;padding:6px 10px;font-size:14px}.top .btn.go{margin-inline-start:auto}.note{font-size:13px}}
+.note{background:#fff8e6;border-bottom:1px solid #f3dfa6;font-size:14px;padding:8px 16px;text-align:center}
+main{max-width:1300px;margin:auto;padding:18px 16px 120px}
+
+.lang{color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:4px 10px}
+
+/* setup */
+.wiz{max-width:860px;margin:auto}
+.steps{display:flex;gap:8px;margin-bottom:16px}
+.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--green)}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kinds button{padding:16px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.kinds button.on{border-color:var(--green);background:var(--soft)}
+.plist{display:grid;gap:8px;margin:12px 0}
+.pli{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.pli .th{width:46px;height:46px;flex:none}
+.th{border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;background-size:cover;background-position:center}
+.opts{display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:1fr 120px 36px;gap:6px}
+
+/* store */
+.storewrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.storewrap{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+.phone{background:#0c0c0e;border-radius:36px;padding:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+@media(max-width:520px){.phone{padding:0;background:none;border-radius:0;box-shadow:none}}
+.screen{background:#fff;border-radius:28px;height:min(780px,calc(100vh - 150px));min-height:560px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:520px){.screen{border-radius:16px;border:1px solid var(--line)}}
+.sh{background:var(--p);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.sh b{font-size:18px;margin-inline-end:auto}
+.cartbtn{position:relative;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700}
+.cartbtn em{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--a);color:#1a1200;font-style:normal;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+.strip{background:var(--a);color:#1a1200;text-align:center;font-weight:700;font-size:14px;padding:5px}
+.sbody{flex:1;overflow:auto;padding:12px}
+.chips{display:flex;gap:6px;overflow:auto;padding-bottom:8px}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
+.chips button.on{background:var(--p);color:#fff;border-color:var(--p)}
+@media (min-width:901px){body.tasks-open #app{padding-bottom:480px}}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.pyr div{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;text-align:center;font-size:13px}
+.pyr b{display:block;font-size:12px;color:var(--mute)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.spec dt{color:var(--mute)}
+.sheet label.addon{display:flex;grid-template-columns:none;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.sheet label.addon input{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--p)}
+.notes{display:flex;flex-wrap:wrap;gap:4px}.notes span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.trk{border-inline-start:3px solid var(--p);padding-inline-start:10px;margin:6px 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.pc .th{height:110px;font-size:32px}
+.pc b{font-size:14px}
+.pc em{font-style:normal;color:var(--p);font-weight:700}
+.pc .btn{min-height:36px;font-size:14px;background:var(--p)}
+.out{color:var(--red);font-size:13px;font-weight:700}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:#fff;width:100%;max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+.line{display:flex;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:8px 0}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tot{display:grid;gap:4px;margin:10px 0;font-size:15px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:6px}
+.fab{position:absolute;bottom:14px;inset-inline-start:14px;width:54px;height:54px;border-radius:50%;background:var(--a);border:0;font-size:24px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);z-index:4}
+.sms{background:#111;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;margin:8px 0}
+.side .card{margin-bottom:14px}
+
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;white-space:pre-wrap}
+.m.c{background:#eef2f6;align-self:flex-start}
+.m.s{background:#e3f6ea;align-self:flex-end}
+.m.ai{background:#e3f6ea;align-self:flex-end;border:1.5px solid var(--green)}
+.m small{display:block;font-size:11px;color:var(--mute)}
+.inbox{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;gap:14px;align-items:start}
+@media(max-width:1050px){.inbox{grid-template-columns:minmax(0,1fr)}}
+.convs{display:grid;gap:6px}
+.cv{text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;display:grid;gap:2px}
+.cv.on{border-color:var(--green);background:var(--soft)}
+.cv .ch{font-size:12px}
+.thread{min-height:420px;display:flex;flex-direction:column}
+.thread .msgs{flex:1;overflow:auto;max-height:52vh}
+.switch{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}
+.switch button{border:0;padding:8px 12px;background:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.switch button.on{background:var(--deep);color:#fff}
+.draft{background:#fffaf0;border:1.5px dashed var(--amber);border-radius:12px;padding:10px;margin-top:8px}
+
+/* dash */
+.dwrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.dwrap{grid-template-columns:minmax(0,1fr)}}
+.dnav{display:grid;gap:4px;position:sticky;top:76px}
+@media(max-width:860px){.dnav{position:static;grid-auto-flow:column;overflow:auto}}
+.dnav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.dnav a.on{background:var(--deep);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px}
+.kpi span{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.st{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.st.new{background:#fff3d6;color:#8a5a00}.st.ok{background:#e3f0ff;color:#1650a0}.st.ship{background:#efe6ff;color:#5b2ea8}.st.done{background:#e3f6ea;color:#0f6b37}.st.x{background:#fdecea;color:var(--red)}
+.seg{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.seg.vip{background:#1a1200;color:#f0c050}.seg.loyal{background:#e3f6ea;color:#0f6b37}.seg.rep{background:#e3f0ff;color:#1650a0}.seg.buy{background:#f1f3f2;color:#333}.seg.int{background:#fff3d6;color:#8a5a00}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--green)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;height:100%;justify-content:flex-end}
+.cols i{display:block;width:100%;background:var(--green);border-radius:6px 6px 0 0;min-height:2px}
+.low{color:var(--red);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.modal>div{background:#fff;border-radius:18px;padding:20px;width:min(640px,100%);max-height:90vh;overflow:auto}
+
+/* tasks */
+.tasks{position:fixed;bottom:16px;inset-inline-end:16px;z-index:30;width:min(320px,calc(100vw - 32px))}
+.tasks .head{display:flex;align-items:center;gap:8px;background:#0c0c0e;color:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;width:100%;border:0;font-weight:700}
+.tasks .head .bar2{flex:1;height:6px;border-radius:6px;background:#333;overflow:hidden}
+.tasks .head .bar2 i{display:block;height:100%;background:var(--amber)}
+.tasks .body{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.tasks li{list-style:none;padding:5px 0;display:flex;gap:8px}
+.tasks ul{margin:0;padding:0}
+.tasks li i{font-style:normal;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.tasks li.d i{background:var(--green);border-color:var(--green);color:#fff}
+.tasks li.d span{color:var(--mute);text-decoration:line-through}
+#toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#0c0c0e;color:#fff;padding:10px 18px;border-radius:12px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+@media print{body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;inset:0;padding:20px}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="logo" href="./"><i>م</i>Matjar Agent</a><span class="demo-tag">Demo</span>
+  <nav class="tabs" id="tabs">
+    <a href="#setup">1. Set up your store</a>
+    <a href="#store">2. Store</a>
+    <a href="#inbox">3. Messages</a>
+    <a href="#dash">4. Dashboard</a>
+  </nav>
+  <a class="lang" href="../demo.html" hreflang="ar" lang="ar">العربية</a>
+  <a class="btn go sm" href="./#join">Sign up, first month free</a>
+</div></div>
+<div class="note">This is a full trial of the system. Everything you enter is saved only on your device and is never sent anywhere. The code messages and the assistant here are simulated.</div>
+<main id="app"></main>
+<div class="tasks" id="tasks"></div>
+<div id="toast" role="status"></div>
+<div id="modal"></div>
+
+<script>
+(() => {
+const KEY = "matjaragent-demo-en-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = s => Number(String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٬,\s]/g, "").replace("٫", ".")) || 0;
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const money = n => "EGP " + fmt(n);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const now = () => Date.now();
+const when = t => new Date(t).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"});
+const norm = s => String(s).toLowerCase().replace(/[ً-ْ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+
+const GOVS = [
+  ["Cairo","a"],["Giza","a"],["Qalyubia","a"],["Alexandria","b"],["Beheira","c"],["Gharbia","c"],["Monufia","c"],["Dakahlia","c"],["Sharqia","c"],["Kafr El Sheikh","c"],["Damietta","c"],["Port Said","c"],["Ismailia","c"],["Suez","c"],["Faiyum","d"],["Beni Suef","d"],["Minya","d"],["Assiut","d"],["Sohag","d"],["Qena","d"],["Luxor","d"],["Aswan","e"],["Red Sea","e"],["Matrouh","e"],["New Valley","e"],["North Sinai","e"],["South Sinai","e"]];
+const ZONES = {a:"Greater Cairo", b:"Alexandria", c:"Delta and Canal", d:"Upper Egypt", e:"Remote areas"};
+const STATUS = {new:["New","new"], ok:["Confirmed","ok"], ship:["Shipped","ship"], done:["Delivered","done"], x:["Cancelled","x"]};
+const SEGS = {vip:"VIP", loyal:"Loyal", rep:"Repeat", buy:"Bought once", int:"Interested"};
+const TASKS = [
+  ["product","Add one of your products"],
+  ["order","Place an order from the store as a customer"],
+  ["confirm","Confirm and ship the order from the dashboard"],
+  ["ai","Reply to a message with the AI assistant’s help"],
+  ["offer","Turn on an offer or a discount code"],
+  ["theme","Change your store’s colors"],
+  ["report","Check the sales report"],
+  ["special","Try a feature made for your business (an add-on, a quantity you choose, a filter, or a note)"],
+  ["track","Ship an order with a shipping company and a tracking number"]
+];
+
+// Each kind: starter products (name, category, options, stock, description, price, extra),
+// the add-ons the shop sells with them, and which spec is a store filter.
+// extra: {spec:{label:value}, notes:{top,heart,base}, amount:{unit,price,per,min,max,step}}
+const SAMPLES = {
+  perfume: {label:"Perfume", cats:["Men","Women","Home"], filter:null, notesSearch:true,
+    addons:[["Gift wrapping",25],["Gift card with a message",10]],
+    items:[
+    ["Royal Oud perfume","Men",[["30 ml",320],["50 ml",450],["100 ml",750]],14,"A warm, long-lasting oud scent, good for evenings.",0,{notes:{top:"Bergamot, pink pepper",heart:"Rose, saffron",base:"Oud, amber, musk"}}],
+    ["Rose Musk","Women",[["30 ml",280],["50 ml",400],["100 ml",650]],20,"Soft musk with a rose heart.",0,{notes:{top:"Lemon",heart:"Rose, jasmine",base:"Musk"}}],
+    ["Summer Fresh perfume","Men",[["50 ml",350],["100 ml",590]],9,"Citrus and mint, light in the heat.",0,{notes:{top:"Lemon, orange",heart:"Mint",base:"Cedarwood"}}],
+    ["Vanilla Rose","Women",[["50 ml",420],["100 ml",690]],3,"Soft rose with sweet vanilla.",0,{notes:{top:"Pear",heart:"Rose",base:"Vanilla, musk"}}],
+    ["Perfume oil by the gram","Home",[],2000,"Concentrated oil, choose the amount you like.",3,{amount:{unit:"grams",price:3,per:1,min:5,max:100,step:1}}],
+    ["Oud incense","Home",[],25,"A 50-gram box.",150]]},
+  clothes: {label:"Clothing", cats:["Men","Women","Kids"], filter:"Fabric",
+    addons:[["Gift wrapping",20]],
+    items:[
+    ["Plain cotton T-shirt","Men",[["M",250],["L",250],["XL",270]],40,"Many colors.",0,{spec:{"Fabric":"Cotton","Fit":"Regular"}}],
+    ["Linen shirt","Men",[["M",450],["L",450],["XL",470]],15,"Light for summer.",0,{spec:{"Fabric":"Linen","Fit":"Loose"}}],
+    ["Jeans","Men",[["30",550],["32",550],["34",550]],18,"Straight cut.",0,{spec:{"Fabric":"Denim","Fit":"Regular"}}],
+    ["Summer dress","Women",[["S",690],["M",690],["L",690]],12,"Light, comfortable fabric.",0,{spec:{"Fabric":"Linen","Fit":"Loose"}}],
+    ["Winter hoodie","Women",[["M",620],["L",620]],4,"Lined.",0,{spec:{"Fabric":"Cotton","Fit":"Loose"}}],
+    ["Kids set","Kids",[["2 years",380],["4 years",400],["6 years",420]],15,"T-shirt and shorts.",0,{spec:{"Fabric":"Cotton"}}]]},
+  food: {label:"Food and sweets", cats:["Sweets","Baked goods","Cheese and dairy"], filter:null,
+    addons:[["Gift box",30],["Candles and a card",15]],
+    items:[
+    ["Kahk with ghee","Baked goods",[["Half kilo",180],["Kilo",340]],30,"Freshly made every day.",0,{spec:{"Ingredients":"Flour, ghee, sugar","Shelf life":"10 days"}}],
+    ["Basbousa with nuts","Sweets",[["Small tray",220],["Large tray",400]],10,"",0,{spec:{"Contains":"Nuts, dairy"}}],
+    ["Roumi cheese","Cheese and dairy",[],5000,"EGP 180 per kilo, choose the amount you like.",180,{amount:{unit:"grams",price:180,per:1000,min:250,max:3000,step:50},spec:{"Shelf life":"A month in the fridge"}}],
+    ["Assorted gift box","Baked goods",[],6,"Kahk, petit fours and ghorayeba.",550],
+    ["Kunafa with cream","Sweets",[["Small tray",200],["Large tray",360]],2,"",0,{spec:{"Contains":"Dairy"}}]]},
+  electronics: {label:"Electronics", cats:["Audio","Chargers","Accessories"], filter:"Brand",
+    addons:[["Extra year of warranty",150],["Installation and setup",100]],
+    items:[
+    ["Bluetooth headphones","Audio",[],22,"Noise cancelling and a 30-hour battery.",850,{spec:{"Brand":"Anker","Warranty":"1 year","Compatibility":"Android and iPhone"}}],
+    ["USB-C fast charger","Chargers",[["20 W",320],["35 W",450]],30,"",0,{spec:{"Brand":"Baseus","Warranty":"1 year","Compatibility":"iPhone 15 and Android"}}],
+    ["Power bank 20,000 mAh","Chargers",[],12,"",650,{spec:{"Brand":"Anker","Warranty":"6 months"}}],
+    ["Charging cable by the meter","Accessories",[],500,"Choose the length you need.",40,{amount:{unit:"meters",price:40,per:1,min:1,max:10,step:0.5},spec:{"Brand":"Baseus"}}]]},
+  beauty: {label:"Beauty and skincare", cats:["Skin","Makeup","Hair"], filter:"Skin type",
+    addons:[["Gift wrapping",20],["Extra sample",0]],
+    items:[
+    ["Cleanser for oily skin","Skin",[],25,"",260,{spec:{"Skin type":"Oily","Ingredients":"Salicylic acid"}}],
+    ["Vitamin C serum","Skin",[["15 ml",220],["30 ml",380]],18,"",0,{spec:{"Skin type":"All types","How to use":"Mornings, before sunscreen"}}],
+    ["Moisturizing cream","Skin",[],14,"",240,{spec:{"Skin type":"Dry"}}],
+    ["Matte lipstick","Makeup",[["Red",220],["Nude",220]],30,"",0,{spec:{"Skin type":"All types"}}]]}
+};
+// Shipping companies by specialty (names only; tracking links are the shop’s own).
+const CARRIERS = [
+  ["Shop courier","Same day", ["food"]],
+  ["Bosta","Store parcels and cash on delivery", ["perfume","clothes","electronics","beauty","other"]],
+  ["Aramex","Inside and outside Egypt", ["perfume","clothes","electronics","beauty","other"]],
+  ["Egypt Post","Villages and remote areas", ["clothes","perfume","other"]],
+  ["Chilled delivery company","Food that needs refrigeration", ["food"]],
+  ["Heavy freight","Large devices and equipment", ["electronics"]]
+];
+const SAMPLE_PEOPLE = [["Mona Adel","01001234501","Cairo"],["Ahmed Samir","01101234502","Alexandria"],["Sara Mahmoud","01201234503","Assiut"],["Karim Fathy","01501234504","Giza"],["Heba Youssef","01001234505","Dakahlia"]];
+
+function blank() {
+  return {v:1, setup:0, shop:{name:"", kind:"perfume", phone:"", p:"#0f6b37", a:"#f0a020"}, products:[], orders:[], convs:[], nextNo:1001,
+    offers:{bogo:false, freeOver:0, codes:[]}, ship:{a:50, b:60, c:65, d:80, e:100}, segs:{vipSpend:3000, vipOrders:5, loyal:3},
+    tasks:{}, cart:[], shopper:null, manual:false, addons:[], carriers:[]};
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch { S = blank(); }
+S = Object.assign(blank(), S);
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch { toast("Your device’s storage is full. Try smaller images."); }
+}
+function done(k) { if (!S.tasks[k]) { S.tasks[k] = 1; save(); renderTasks(); const t = TASKS.find(x => x[0] === k); if (t) toast("✓ " + t[1]); } }
+const P = id => S.products.find(p => p.id === id);
+function colorFor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(150deg,hsl(${h} 60% 62%),hsl(${(h + 40) % 360} 55% 42%))`; }
+function thumb(p, size) { const sz = size ? `width:${size}px;height:${size}px;` : ""; return p.img ? `<div class="th" style="${sz}background-image:url('${p.img}')"></div>` : `<div class="th" style="${sz}background:${colorFor(p.name)}">${esc(p.name.trim()[0] || "?")}</div>`; }
+function priceOf(p, opt) { if (p.opts.length) { const o = p.opts.find(o => o.label === opt) || p.opts[0]; return o.price; } return p.price; }
+function minPrice(p) { return p.opts.length ? Math.min(...p.opts.map(o => o.price)) : p.price; }
+function mkProduct(name, cat, opts, stock, desc, price, extra) { extra = extra || {}; return {id:uid(), name, cat, opts:opts.map(([label, price]) => ({label, price})), price:price || (opts[0] ? opts[0][1] : 0), stock, desc:desc || "", img:null, spec:extra.spec || {}, notes:extra.notes || null, amount:extra.amount || null}; }
+// --- per-line pricing: always from the product and add-on tables, never from the cart ---
+const amountPrice = (p, amt) => Math.max(1, Math.round(amt * p.amount.price / p.amount.per));
+const activeAddon = id => S.addons.find(a => a.id === id && a.active);
+function lineUnit(l) { const p = P(l.pid); if (!p) return 0; const base = l.amt ? amountPrice(p, l.amt) : priceOf(p, l.opt); return base + (l.addons || []).reduce((n, id) => n + (activeAddon(id)?.price || 0), 0); }
+const lineLabel = l => { const p = P(l.pid); return (l.amt ? `${fmt(l.amt)} ${p?.amount?.unit || ""}` : l.opt) + (l.addons || []).map(id => activeAddon(id) ? " + " + activeAddon(id).name : "").join(""); };
+const lineUses = l => (l.amt || 1) * l.qty; // how much stock a line takes
+const sameLine = (a, b) => a.pid === b.pid && a.opt === b.opt && (a.amt || 0) === (b.amt || 0) && [...(a.addons || [])].sort().join() === [...(b.addons || [])].sort().join();
+const splitNotes = v => String(v || "").split(/[,،]/).map(x => x.trim()).filter(Boolean);
+const noteKey = v => norm(v).replace(/^ال(?=\S{2,})/, "");
+const allNotes = p => p.notes ? [p.notes.top, p.notes.heart, p.notes.base].flatMap(splitNotes) : [];
+function seedKindExtras() {
+  const s = SAMPLES[S.shop.kind];
+  if (!S.addons.length && s) S.addons = s.addons.map(([name, price]) => ({id:uid(), name, price, active:true}));
+  if (!S.carriers.length) S.carriers = CARRIERS.filter(c => c[2].includes(S.shop.kind)).map(([name, spec]) => ({id:uid(), name, spec, on:true}));
+}
+const govZone = g => (GOVS.find(x => x[0] === g) || [, "c"])[1];
+
+// pricing is always recomputed from the product table, never trusted from the cart
+function pricing(lines, gov, code) {
+  let sub = 0; const units = [];
+  for (const l of lines) { const p = P(l.pid); if (!p) continue; const u = lineUnit(l); sub += u * l.qty; for (let i = 0; i < l.qty; i++) units.push(u); }
+  let bogo = 0;
+  if (S.offers.bogo) { units.sort((a, b) => a - b); for (let i = 0; i < Math.floor(units.length / 3); i++) bogo += units[i]; }
+  let disc = 0, codeOk = null;
+  if (code) { const c = S.offers.codes.find(c => c.active && c.code.toUpperCase() === code.trim().toUpperCase()); if (c) { codeOk = c; disc = Math.round((sub - bogo) * c.pct / 100); } else codeOk = false; }
+  const after = sub - bogo - disc;
+  let ship = gov ? S.ship[govZone(gov)] : 0;
+  const freeShip = S.offers.freeOver > 0 && after >= S.offers.freeOver;
+  if (freeShip) ship = 0;
+  return {sub, bogo, disc, codeOk, ship, freeShip, total: after + ship, count: units.length};
+}
+
+// customers are derived from orders + conversations (by phone)
+function customers() {
+  const m = new Map();
+  for (const o of S.orders) {
+    const k = o.cust.phone; const c = m.get(k) || {name:o.cust.name, phone:k, gov:o.cust.gov, orders:0, spend:0, last:0, ids:[]};
+    if (o.status !== "x") { c.orders++; c.spend += o.total; }
+    c.last = Math.max(c.last, o.at); c.ids.push(o.id); c.name = o.cust.name; m.set(k, c);
+  }
+  for (const v of S.convs) { const k = v.phone || ("conv:" + v.id); if (!m.has(k)) m.set(k, {name:v.name, phone:v.phone || "", gov:"", orders:0, spend:0, last:v.msgs.at(-1)?.at || 0, ids:[], chatOnly:true}); }
+  for (const c of m.values()) c.seg = c.spend >= S.segs.vipSpend || c.orders >= S.segs.vipOrders ? "vip" : c.orders >= S.segs.loyal ? "loyal" : c.orders === 2 ? "rep" : c.orders === 1 ? "buy" : "int";
+  return [...m.values()].sort((a, b) => b.last - a.last);
+}
+
+// --- rule-based reply engine (the real product uses an AI model; this is a stand-in) ---
+const STOP = new Set(["perfume","box","set","the","for","how","much","price","want","available","have","you","any","this","with","and","by"]);
+function findProduct(text) {
+  const t = norm(text); let best = null, score = 0;
+  for (const p of S.products) {
+    const toks = norm(p.name).split(/\s+/).filter(w => w.length >= 3 && !STOP.has(w));
+    const s = toks.filter(w => t.includes(w)).length;
+    if (s > score) { score = s; best = p; }
+  }
+  return best;
+}
+function offerText() {
+  const a = [];
+  if (S.offers.bogo) a.push("Buy 2, get the 3rd free");
+  if (S.offers.freeOver > 0) a.push("Free shipping on orders from " + money(S.offers.freeOver));
+  S.offers.codes.filter(c => c.active).forEach(c => a.push(`Code ${c.code} for ${fmt(c.pct)}% off`));
+  return a;
+}
+function aiReply(text, conv) {
+  const t = norm(text); const shop = S.shop.name || "our store";
+  const p = findProduct(text); const offers = offerText();
+  const has = re => re.test(t);
+  const gov = GOVS.find(([g]) => t.includes(norm(g))) || (/\balex\b/.test(t) ? GOVS.find(([g]) => g === "Alexandria") : null);
+  if (has(/shipping|\bship\b|deliver|courier/)) {
+    if (gov) { const z = govZone(gov[0]); let r = `Shipping to ${gov[0]} is ${money(S.ship[z])} and takes 2 to 4 days.`; if (S.offers.freeOver > 0) r += ` If your order is ${money(S.offers.freeOver)} or more, shipping is free.`; return r; }
+    return `We ship to every governorate. Greater Cairo ${money(S.ship.a)}, Alexandria ${money(S.ship.b)}, the Delta ${money(S.ship.c)}, Upper Egypt ${money(S.ship.d)}. Which governorate are you in?`;
+  }
+  if (has(/offer|deal|discount|\bcode\b|\bsale\b|promo/)) return offers.length ? "Offers running now: " + offers.join(", ") + "." : "There are no offers running today, but I’ll let you know as soon as one starts.";
+  if (p) {
+    const pr = p.opts.length ? p.opts.map(o => `${o.label} for ${money(o.price)}`).join(", ") : money(p.price);
+    let r = `${p.name}: ${pr}.`;
+    if (p.desc) r += " " + p.desc;
+    r += p.stock > 0 ? (p.stock <= 3 ? ` Available, but only ${fmt(p.stock)} left.` : " Available now.") : " Out of stock right now. Shall I let you know as soon as it’s back?";
+    if (offers.length && p.stock > 0) r += " Current offer: " + offers[0] + ".";
+    if (has(/\border\b|i['’]ll take|i will take|\bbuy\b|reserve/) && p.stock > 0) r += "\nGreat, send me your name, mobile number and address and I’ll place the order, or you can order it from the store directly.";
+    else if (p.stock > 0) r += " Shall I add it to your order?";
+    return r;
+  }
+  if (conv && conv.cart && conv.cart.length && has(/total|how much is that|\bcart\b|altogether/)) {
+    const pr = pricing(conv.cart, conv.gov || "", "");
+    return `You have ${fmt(pr.count)} items in your cart, totaling ${money(pr.sub - pr.bogo)}${pr.bogo ? " after the 3rd-item-free offer" : ""}, before shipping.`;
+  }
+  if (has(/available|in stock|what do you have|products|do you sell|do you have/)) {
+    const list = S.products.filter(x => x.stock > 0).slice(0, 4).map(x => `${x.name} (from ${money(minPrice(x))})`);
+    return list.length ? "Available now: " + list.join(", ") + ". Would you like details on any of them?" : "Sorry, there are no products available right now.";
+  }
+  if (has(/\b(hi|hello|hey|salam|good morning|good evening)\b/)) return `Welcome to ${shop}! How can I help you?`;
+  if (has(/thank/)) return "You’re welcome, happy to help any time.";
+  return "Happy to help. Could you tell me a bit more so I can help? Or, if you’d like, someone from the team can contact you.";
+}
+
+// --- routing ---
+let route = "setup", sub = "home", storeCat = "All", storeSheet = null, curConv = null, draft = "", storeFilter = null;
+function go() {
+  const h = location.hash.slice(1) || (S.setup >= 3 ? "store" : "setup");
+  [route, sub] = h.split("/"); sub = sub || "home";
+  if (route !== "setup" && S.setup < 3) { route = "setup"; }
+  if (route !== "store" && storeSheet && storeSheet.t !== "checkout") storeSheet = null;
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + route));
+  applyTheme();
+  ({setup:rSetup, store:rStore, inbox:rInbox, dash:rDash}[route] || rSetup)();
+  renderTasks();
+}
+window.addEventListener("hashchange", go);
+function applyTheme() { document.documentElement.style.setProperty("--p", S.shop.p); document.documentElement.style.setProperty("--a", S.shop.a); }
+
+// ===== SETUP =====
+let wizKind = null;
+function rSetup() {
+  const st = Math.min(S.setup, 2);
+  const bar = `<div class="steps">${[0,1,2].map(i => `<span class="${i <= st ? "on" : ""}"></span>`).join("")}</div>`;
+  let h = "";
+  if (S.setup >= 3) {
+    h = `<div class="card"><h2>Your store is ready: ${esc(S.shop.name)}</h2><p class="mute">You can edit the products and colors from the dashboard any time.</p>
+      <div class="row"><a class="btn" href="#store">Open the store</a><a class="btn gh" href="#dash/products">Products</a><button class="btn red" data-act="reset">Start the demo over</button></div></div>`;
+  } else if (S.setup === 0) {
+    h = `<div class="card"><h2>Welcome! Let’s build your store in two minutes</h2><p class="mute">Type your shop’s name and choose what you sell.</p>
+      <div class="g2"><label>Shop name<input id="s-name" value="${esc(S.shop.name)}" placeholder="e.g. Jasmine Perfumes"></label>
+      <label>Shop WhatsApp number (optional)<input id="s-phone" inputmode="tel" value="${esc(S.shop.phone)}"></label></div>
+      <p style="margin-top:14px;font-weight:500">What do you sell?</p>
+      <div class="kinds">${Object.entries(SAMPLES).map(([k, v]) => `<button data-kind="${k}" class="${S.shop.kind === k ? "on" : ""}">${v.label}</button>`).join("")}<button data-kind="other" class="${S.shop.kind === "other" ? "on" : ""}">Something else</button></div>
+      <div class="row" style="margin-top:16px"><button class="btn" data-act="s1">Next: products</button></div></div>`;
+  } else if (S.setup === 1) {
+    const sample = SAMPLES[S.shop.kind];
+    h = `<div class="card"><h2>Add your products</h2><p class="mute">Add products one by one, paste a whole list at once, or start with sample products and edit them later.</p>
+      ${sample ? `<button class="btn go" data-act="sample">Add sample ${sample.label.toLowerCase()} products</button>` : ""}
+      <div class="plist">${S.products.map(p => `<div class="pli">${thumb(p)}<div style="flex:1"><b>${esc(p.name)}</b><div class="mute" style="font-size:14px">${p.opts.length ? p.opts.map(o => esc(o.label) + " " + money(o.price)).join(", ") : money(p.price)}, stock ${fmt(p.stock)}</div></div><button class="btn sm red" data-del="${p.id}">Delete</button></div>`).join("") || '<p class="mute">No products yet.</p>'}</div>
+      <details style="margin-bottom:12px"><summary class="btn gh">+ Add a product</summary><div style="margin-top:12px">${productForm()}</div></details>
+      <details><summary class="btn gh">Paste a product list</summary><div style="margin-top:12px">
+        <label>One product per line: name - price - quantity<textarea id="bulk" placeholder="White musk - 400 - 20&#10;Oud incense - 150 - 25"></textarea></label>
+        <button class="btn" style="margin-top:8px" data-act="bulk">Add the list</button></div></details>
+      <div class="row" style="margin-top:18px"><button class="btn gh" data-act="back">Back</button><button class="btn" data-act="s2" ${S.products.length ? "" : "disabled"}>Next: look</button></div></div>`;
+  } else {
+    h = `<div class="card"><h2>Choose your store’s colors</h2><p class="mute">You can change them later from the dashboard.</p>
+      <div class="row">${[["#0f6b37","#f0a020"],["#1b2a4a","#d4a24c"],["#7a1f3d","#f2c14e"],["#222222","#c9a227"],["#0e5e6f","#ff7a59"],["#5b2ea8","#ffd166"]].map(([p, a]) => `<button data-pal="${p},${a}" title="Colors" style="width:64px;height:64px;border-radius:14px;border:3px solid ${S.shop.p === p ? "#000" : "transparent"};background:linear-gradient(135deg,${p} 60%,${a} 60%);cursor:pointer"></button>`).join("")}</div>
+      <div class="g2" style="margin-top:12px"><label>Main color<input type="color" id="c-p" value="${S.shop.p}"></label><label>Offers color<input type="color" id="c-a" value="${S.shop.a}"></label></div>
+      <div class="row" style="margin-top:18px"><button class="btn gh" data-act="back">Back</button><button class="btn go" data-act="finish">Open my store</button></div></div>`;
+  }
+  $("#app").innerHTML = `<div class="wiz">${S.setup < 3 ? bar : ""}${h}</div>`;
+  bindProductForm();
+}
+function productForm(p) {
+  p = p || {id:"", name:"", cat:"", opts:[], price:"", stock:"", desc:""};
+  const cats = [...new Set(S.products.map(x => x.cat).filter(Boolean))];
+  return `<form id="pf" data-id="${p.id}" class="g2" style="align-items:start">
+    <label>Product name<input name="name" required value="${esc(p.name)}"></label>
+    <label>Category<input name="cat" list="cats" value="${esc(p.cat)}" placeholder="e.g. Men"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
+    <label>Price (if there are no sizes)<input name="price" inputmode="decimal" value="${p.price || ""}"></label>
+    <label>Quantity in stock<input name="stock" inputmode="numeric" value="${p.stock === "" ? "" : p.stock}"></label>
+    <label style="grid-column:1/-1">Short description (optional)<input name="desc" value="${esc(p.desc)}"></label>
+    <div style="grid-column:1/-1"><b>Sizes or colors, each with its price (optional)</b>
+      <div class="opts" id="opts">${p.opts.map(o => optRow(o)).join("")}</div>
+      <button type="button" class="btn gh sm" data-act="addopt" style="margin-top:6px">+ Add an option</button></div>
+    <label style="grid-column:1/-1">Product photo (optional)<input type="file" name="img" accept="image/*"></label>
+    <div style="grid-column:1/-1" class="row"><button class="btn">${p.id ? "Save changes" : "Add product"}</button>${p.id ? '<button type="button" class="btn gh" data-act="closemodal">Cancel</button>' : ""}</div>
+  </form>`;
+}
+const optRow = (o = {label:"", price:""}) => `<div class="opt"><input placeholder="e.g. 50 ml or L" value="${esc(o.label)}" data-ol><input placeholder="Price" inputmode="decimal" value="${o.price || ""}" data-op><button type="button" class="btn sm red" data-act="rmopt" aria-label="Delete">×</button></div>`;
+function readImage(file) {
+  return new Promise(res => {
+    if (!file) return res(null);
+    const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 360 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .78)); }; im.onerror = () => res(null); im.src = fr.result; };
+    fr.readAsDataURL(file);
+  });
+}
+function bindProductForm() {
+  const f = $("#pf"); if (!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const fd = new FormData(f); const name = String(fd.get("name")).trim();
+    if (!name) return toast("Enter the product name.");
+    const opts = [...f.querySelectorAll(".opt")].map(r => ({label:r.querySelector("[data-ol]").value.trim(), price:num(r.querySelector("[data-op]").value)})).filter(o => o.label && o.price > 0);
+    const price = num(fd.get("price")) || (opts[0] ? opts[0].price : 0);
+    if (!price) return toast("Enter the product’s price, or add a size with its price.");
+    const img = await readImage(fd.get("img") && fd.get("img").size ? fd.get("img") : null);
+    const id = f.dataset.id;
+    if (id) { const p = P(id); Object.assign(p, {name, cat:String(fd.get("cat")).trim(), price, opts, stock:num(fd.get("stock")), desc:String(fd.get("desc")).trim()}); if (img) p.img = img; closeModal(); toast("Saved."); }
+    else { const p = mkProduct(name, String(fd.get("cat")).trim(), [], num(fd.get("stock")), String(fd.get("desc")).trim(), price); p.opts = opts; p.img = img; S.products.push(p); done("product"); }
+    save(); go();
+  };
+}
+function seedConvs() {
+  if (S.convs.length) return;
+  const ps = S.products; const p1 = ps[0], p2 = ps[1] || ps[0];
+  const t = now();
+  S.convs = [
+    {id:uid(), name:"Mona Adel", phone:"01001234501", ch:"Messenger", mode:"human", msgs:[{f:"c", t:"Hello", at:t - 3.6e6}, {f:"c", t:`How much is ${p1.name}?`, at:t - 3.5e6}]},
+    {id:uid(), name:"Ahmed Samir", phone:"01101234502", ch:"Instagram", mode:"human", msgs:[{f:"c", t:`Is ${p2.name} available?`, at:t - 1.8e6}]},
+    {id:uid(), name:"Sara Mahmoud", phone:"01201234503", ch:"Messenger", mode:"human", msgs:[{f:"c", t:"How much is shipping to Assiut?", at:t - 6e5}]}
+  ];
+}
+function seedOrders() {
+  const ps = S.products.filter(p => p.stock > 3); if (!ps.length || S.orders.length) return;
+  const day = 864e5;
+  [[0, 0, 2, 5, "done"], [1, 1 % ps.length, 1, 3, "done"], [3, 2 % ps.length, 1, 2, "ship"], [0, 1 % ps.length, 1, 1, "ok"], [4, 0, 3, 0.2, "new"]].forEach(([who, pi, q, ago, st]) => {
+    const [name, phone, gov] = SAMPLE_PEOPLE[who]; const p = ps[pi];
+    const lines = [{pid:p.id, opt:p.opts[0]?.label || "", qty:q}];
+    const pr = pricing(lines, gov, "");
+    S.orders.push({id:uid(), no:S.nextNo++, at:now() - ago * day, cust:{name, phone, gov, addr:"Sample address"}, lines:lines.map(l => ({...l, name:p.name, unit:priceOf(p, l.opt)})), sub:pr.sub, bogo:pr.bogo, disc:0, ship:pr.ship, total:pr.total, pay:"Cash on delivery", status:st, sample:true, src:"Store"});
+  });
+}
+
+// ===== STORE =====
+function rStore() {
+  const cats = ["All", ...new Set(S.products.map(p => p.cat).filter(Boolean))];
+  const kind = SAMPLES[S.shop.kind] || {};
+  const inCat = S.products.filter(p => storeCat === "All" || p.cat === storeCat);
+  const list = inCat.filter(p => !storeFilter || (storeFilter.k === "note" ? allNotes(p).some(n => noteKey(n) === noteKey(storeFilter.v)) : (p.spec || {})[storeFilter.k] === storeFilter.v));
+  const specVals = kind.filter ? [...new Set(inCat.map(p => (p.spec || {})[kind.filter]).filter(Boolean))] : [];
+  const noteVals = kind.notesSearch ? [...new Map(inCat.flatMap(allNotes).map(n => [noteKey(n), n])).values()].slice(0, 10) : [];
+  const cartN = S.cart.reduce((a, l) => a + l.qty, 0);
+  const offers = offerText();
+  $("#app").innerHTML = `<div class="storewrap">
+    <div class="phone"><div class="screen" id="screen">
+      <div class="sh"><b>${esc(S.shop.name)}</b><button class="cartbtn" data-act="cart">Cart${cartN ? `<em>${fmt(cartN)}</em>` : ""}</button></div>
+      ${offers.length ? `<div class="strip">${esc(offers.join(" • "))}</div>` : ""}
+      ${S.manual ? `<div class="strip" style="background:#e3f0ff">Recording a phone order for a customer <button class="btn sm gh" data-act="endmanual">End</button></div>` : ""}
+      <div class="sbody">
+        <div class="chips">${cats.map(c => `<button data-cat="${esc(c)}" class="${c === storeCat ? "on" : ""}">${esc(c)}</button>`).join("")}</div>
+        ${specVals.length ? `<div class="chips"><button data-sf="" class="${!storeFilter ? "on" : ""}">${esc(kind.filter)}: All</button>${specVals.map(v => `<button data-sf="${esc(kind.filter)}|${esc(v)}" class="${storeFilter && storeFilter.v === v ? "on" : ""}">${esc(v)}</button>`).join("")}</div>` : ""}
+        ${noteVals.length ? `<div class="chips"><button data-sf="" class="${!storeFilter ? "on" : ""}">Search by note: All</button>${noteVals.map(v => `<button data-sf="note|${esc(v)}" class="${storeFilter && noteKey(storeFilter.v) === noteKey(v) ? "on" : ""}">${esc(v)}</button>`).join("")}</div>` : ""}
+        <div class="pgrid">${list.map(p => `<div class="pc"><div data-view="${p.id}" style="cursor:pointer">${thumb(p)}</div><b data-view="${p.id}" style="cursor:pointer">${esc(p.name)}</b>${p.notes ? `<div class="notes">${allNotes(p).slice(0, 3).map(n => `<span>${esc(n)}</span>`).join("")}</div>` : ""}<em>${p.amount ? `${money(p.amount.price)} per ${fmt(p.amount.per)} ${esc(p.amount.unit)}` : `${p.opts.length > 1 ? "from " : ""}${money(minPrice(p))}`}</em>${p.stock > 0 ? `<button class="btn" data-add="${p.id}">Add to cart</button>` : '<span class="out">Sold out</span>'}</div>`).join("") || '<p class="mute">No products match this filter.</p>'}</div>
+      </div>
+      ${S.manual ? "" : '<button class="fab" data-act="chat" aria-label="Chat with us">💬</button>'}
+      ${storeSheet ? sheetHTML() : ""}
+    </div></div>
+    <div class="side">
+      <div class="card"><h3>You’re the customer now</h3><p class="mute">Try buying: add products to the cart, place the order, and confirm your number with the code. Then go to the dashboard and you’ll find the order waiting.</p>
+        <div class="row"><a class="btn gh sm" href="#dash/orders">Orders in the dashboard</a><a class="btn gh sm" href="#dash/products">Edit products</a></div></div>
+      <div class="card"><h3>What happens behind the scenes</h3><ul class="mute" style="margin:0;padding-inline-start:20px">
+        <li>Prices are calculated from the product table, not the cart, so no one can change them.</li>
+        <li>An order is only placed after the mobile number is confirmed with a code.</li>
+        <li>Stock is deducted as soon as the order is placed, and returned if it’s cancelled.</li>
+        <li>The 💬 messages button reaches the team, and staff can see the customer’s cart.</li></ul></div>
+    </div></div>`;
+  const sc = $("#screen .msgs"); if (sc) sc.scrollTop = 1e9;
+}
+function sheetHTML() {
+  const s = storeSheet;
+  if (s.t === "opt" || s.t === "view") {
+    const p = P(s.pid); const ad = S.addons.filter(a => a.active); s.addons = s.addons || [];
+    const extra = s.addons.reduce((n, id) => n + (activeAddon(id)?.price || 0), 0);
+    const specs = Object.entries(p.spec || {});
+    const amtOk = p.amount && s.amt >= p.amount.min && s.amt <= p.amount.max && Math.abs((s.amt - p.amount.min) / p.amount.step - Math.round((s.amt - p.amount.min) / p.amount.step)) < 1e-6 && s.amt <= p.stock;
+    return `<div class="sheet" data-act="closesheet"><div data-stop style="max-height:88%;overflow:auto">${thumb(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="mute">${esc(p.desc)}</p>
+      ${p.notes ? `<div class="pyr" aria-label="Fragrance pyramid"><div style="width:60%"><b>Top notes</b>${esc(p.notes.top)}</div><div style="width:80%"><b>Heart notes</b>${esc(p.notes.heart)}</div><div style="width:100%"><b>Base notes</b>${esc(p.notes.base)}</div></div>` : ""}
+      ${specs.length ? `<dl class="spec">${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd style="margin:0">${esc(v)}</dd>`).join("")}</dl>` : ""}
+      ${ad.length ? `<div><b style="font-size:14px">Add-ons (optional)</b>${ad.map(a => `<label class="addon"><input type="checkbox" data-addon="${a.id}" ${s.addons.includes(a.id) ? "checked" : ""}> ${esc(a.name)} <span class="mute">${a.price ? "+ " + money(a.price) : "Free"}</span></label>`).join("")}</div>` : ""}
+      ${p.amount ? `<label style="margin-top:8px">Quantity (${esc(p.amount.unit)}): ${fmt(p.amount.min)} to ${fmt(Math.min(p.amount.max, p.stock))}, in steps of ${fmt(p.amount.step)}<input id="amt" inputmode="decimal" value="${s.amt || p.amount.min}"></label>
+        <p style="margin:6px 0">${amtOk ? `Price: <b>${money(amountPrice(p, s.amt) + extra)}</b>` : '<span class="out">This quantity isn’t available.</span>'}</p>
+        <button class="btn" style="width:100%;background:var(--p)" data-act="addamt" ${amtOk ? "" : "disabled"}>Add ${fmt(s.amt || 0)} ${esc(p.amount.unit)} to cart</button>`
+      : p.opts.length > 1 ? `<div class="row">${p.opts.map(o => `<button class="btn gh" data-pick="${esc(o.label)}">${esc(o.label)} • ${money(o.price + extra)}</button>`).join("")}</div>`
+      : `<button class="btn" style="width:100%;background:var(--p)" data-pick="${esc(p.opts[0]?.label || "")}" ${p.stock > 0 ? "" : "disabled"}>Add to cart • ${money(priceOf(p, p.opts[0]?.label) + extra)}</button>`}</div></div>`;
+  }
+  if (s.t === "cart") {
+    if (!S.cart.length) return `<div class="sheet" data-act="closesheet"><div data-stop><h3>Your cart is empty</h3><button class="btn" data-act="closesheet">Continue shopping</button></div></div>`;
+    const pr = pricing(S.cart, "", s.code || "");
+    return `<div class="sheet" data-act="closesheet"><div data-stop><h3>Your cart</h3>
+      ${S.cart.map((l, i) => { const p = P(l.pid); return `<div class="line">${thumb(p, 44)}<div style="flex:1"><b>${esc(p.name)}</b> <span class="mute">${esc(lineLabel(l))}</span><div>${money(lineUnit(l))}</div></div><div class="qty"><button data-q="${i},1">+</button>${fmt(l.qty)}<button data-q="${i},-1">−</button></div></div>`; }).join("")}
+      <div class="row" style="margin-top:10px"><input id="code" placeholder="Discount code" value="${esc(s.code || "")}" style="flex:1"><button class="btn gh sm" data-act="code">Apply</button></div>
+      ${pr.codeOk === false ? '<div class="out">This code isn’t valid.</div>' : ""}
+      <div class="tot"><div><span>Products</span><span>${money(pr.sub)}</span></div>${pr.bogo ? `<div><span>3rd item free</span><span>− ${money(pr.bogo)}</span></div>` : ""}${pr.disc ? `<div><span>Code</span><span>− ${money(pr.disc)}</span></div>` : ""}<div class="mute"><span>Shipping</span><span>Calculated by governorate</span></div></div>
+      <button class="btn" style="width:100%;background:var(--p)" data-act="checkout">Checkout</button></div></div>`;
+  }
+  if (s.t === "checkout") {
+    const pr = pricing(S.cart, s.gov || "", s.code || "");
+    const f = s.f || {};
+    return `<div class="sheet"><div data-stop><h3>${S.manual ? "Customer details" : "Delivery details"}</h3>
+      <div style="display:grid;gap:10px">
+      <label>Name<input id="o-name" value="${esc(f.name || "")}" autocomplete="off"></label>
+      <label>Mobile number<input id="o-phone" inputmode="tel" value="${esc(f.phone || "")}" autocomplete="off"></label>
+      <label>Governorate<select id="o-gov"><option value="">Choose</option>${GOVS.map(([g]) => `<option ${s.gov === g ? "selected" : ""}>${g}</option>`).join("")}</select></label>
+      <label>Full address<input id="o-addr" value="${esc(f.addr || "")}" autocomplete="off"></label>
+      <label>Payment method<select id="o-pay">${["Cash on delivery","InstaPay","Vodafone Cash"].map(x => `<option ${f.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
+      <div class="tot"><div><span>Products</span><span>${money(pr.sub)}</span></div>${pr.bogo ? `<div><span>3rd item free</span><span>− ${money(pr.bogo)}</span></div>` : ""}${pr.disc ? `<div><span>Code</span><span>− ${money(pr.disc)}</span></div>` : ""}<div><span>Shipping</span><span>${s.gov ? (pr.freeShip ? "Free" : money(pr.ship)) : "Choose a governorate"}</span></div><div class="big"><span>Total</span><span>${money(pr.total)}</span></div></div>
+      ${s.otp ? `<div class="sms">📱 Text message to the customer’s phone: your order confirmation code from ${esc(S.shop.name)} is <b>${s.otp}</b><br><small>In the demo the message shows here instead of being sent.</small></div>
+        <label>Enter the code<input id="o-otp" inputmode="numeric" maxlength="4"></label>
+        <button class="btn" style="width:100%;margin-top:8px;background:var(--p)" data-act="place">Confirm order</button>`
+      : `<div class="err out" id="o-err"></div><button class="btn" style="width:100%;background:var(--p)" data-act="${S.manual ? "place" : "otp"}">${S.manual ? "Place order" : "Send me the confirmation code"}</button>`}
+      <button class="btn gh" style="width:100%;margin-top:8px" data-act="cart">Back to cart</button></div></div>`;
+  }
+  if (s.t === "ok") {
+    const o = S.orders.find(o => o.id === s.oid);
+    return `<div class="sheet"><div data-stop style="text-align:center"><div style="font-size:48px">✓</div><h3>Your order is placed: #${o.no}</h3><p class="mute">Total ${money(o.total)}. We’ll call you to confirm the delivery time.</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="#dash/orders">See it in the dashboard</a><button class="btn gh" data-act="closesheet">Continue shopping</button></div></div></div>`;
+  }
+  if (s.t === "chat") {
+    const v = shopperConv();
+    return `<div class="sheet" data-act="closesheet"><div data-stop style="display:flex;flex-direction:column;height:78vh;max-height:600px"><h3>Chat with ${esc(S.shop.name)}</h3>
+      <div class="msgs" style="flex:1;overflow:auto">${v ? v.msgs.map(msgHTML).join("") : '<p class="mute">Ask about any product, shipping, or offers.</p>'}
+      ${v && v.mode === "human" && v.msgs.at(-1)?.f === "c" ? '<p class="mute" style="font-size:13px">The message reached the team. Go to “Messages” to reply as staff.</p>' : ""}</div>
+      <div class="row"><input id="chat-in" placeholder="Type your message" style="flex:1"><button class="btn" style="background:var(--p)" data-act="send-c">Send</button></div></div></div>`;
+  }
+  return "";
+}
+function shopperConv() { return S.convs.find(v => v.id === S.shopper); }
+function msgHTML(m) { return `<div class="m ${m.f}">${esc(m.t)}<small>${m.f === "ai" ? "AI assistant • " : m.f === "s" ? "Team • " : ""}${when(m.at)}</small></div>`; }
+
+function placeOrder() {
+  const s = storeSheet; const f = s.f;
+  if (!S.manual && (!$("#o-otp") || $("#o-otp").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim() !== s.otp)) return toast("Wrong code. Check the message above.");
+  // re-check stock at placement time
+  for (const l of S.cart) { const p = P(l.pid); const want = S.cart.filter(x => x.pid === l.pid).reduce((a, x) => a + lineUses(x), 0); if (!p || p.stock < want) return toast(`${p ? p.name : "Product"}: only ${fmt(p ? p.stock : 0)} available.`); }
+  const pr = pricing(S.cart, s.gov, s.code || "");
+  const o = {id:uid(), no:S.nextNo++, at:now(), cust:{name:f.name, phone:f.phone, gov:s.gov, addr:f.addr}, lines:S.cart.map(l => { const p = P(l.pid); return {...l, name:p.name, opt:lineLabel(l), unit:lineUnit(l)}; }), sub:pr.sub, bogo:pr.bogo, disc:pr.disc, code:pr.codeOk ? pr.codeOk.code : "", ship:pr.ship, total:pr.total, pay:f.pay, status:"new", src:S.manual ? "Phone" : "Store"};
+  for (const l of S.cart) P(l.pid).stock -= lineUses(l);
+  S.orders.unshift(o); S.cart = []; S.manual = false;
+  storeSheet = {t:"ok", oid:o.id}; done("order"); save(); go();
+}
+
+// ===== INBOX =====
+function rInbox() {
+  if (!curConv && S.convs[0]) curConv = S.convs[0].id;
+  const v = S.convs.find(x => x.id === curConv);
+  const cart = v && v.cart && v.cart.length ? v.cart : null;
+  const prof = v ? customers().find(c => c.phone && c.phone === v.phone) : null;
+  $("#app").innerHTML = `<div class="inbox">
+    <div><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Messages</h2><button class="btn gh sm" data-act="newconv">+ Message from a customer</button></div>
+      <div class="convs">${S.convs.map(c => `<button class="cv ${c.id === curConv ? "on" : ""}" data-conv="${c.id}"><b>${esc(c.name)}</b><span class="ch mute">${esc(c.ch)} • ${c.mode === "ai" ? "Assistant replying" : "Staff"}</span><span class="mute" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.msgs.at(-1)?.t || "")}</span></button>`).join("") || '<p class="mute">No messages.</p>'}</div></div>
+    <div class="card thread">${v ? `
+      <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(v.name)}</h3><span class="mute" style="font-size:14px">${esc(v.ch)}</span></div>
+        <div class="switch"><button class="${v.mode === "human" ? "on" : ""}" data-mode="human">Staff replies</button><button class="${v.mode === "ai" ? "on" : ""}" data-mode="ai">Assistant replies</button></div></div>
+      <p class="mute" style="font-size:13px;margin:6px 0 0">${v.mode === "ai" ? "The assistant replies to new messages on its own. You can take over the chat at any moment." : "The assistant doesn’t reply on its own. Ask it to suggest a reply, review it, and send it."}</p>
+      <div class="msgs" id="thread">${v.msgs.map(msgHTML).join("")}</div>
+      ${v.mode === "human" ? `<div class="draft"><div class="row" style="justify-content:space-between"><b>Reply</b><button class="btn sm go" data-act="suggest">✨ Suggest a reply</button></div>
+        <textarea id="reply" style="margin-top:6px" placeholder="Type a reply or ask for a suggestion">${esc(draft)}</textarea>
+        <div class="row" style="margin-top:6px"><button class="btn" data-act="send-s">Send</button></div></div>` : ""}
+      <div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><input id="as-c" placeholder="Try writing as the customer, e.g. “How much is shipping to Alexandria?”" style="flex:1"><button class="btn gh sm" data-act="as-c">Send as customer</button></div>`
+      : '<p class="mute">Choose a conversation.</p>'}</div>
+    <div>${v ? `<div class="card"><h3>Customer</h3>${prof ? `<p><span class="seg ${prof.seg}">${SEGS[prof.seg]}</span></p><p class="mute">Orders: ${fmt(prof.orders)} • Spent ${money(prof.spend)}</p>` : '<p class="mute">Hasn’t bought yet.</p>'}
+      ${cart ? `<h3 style="margin-top:12px">In their cart now</h3>${cart.map(l => { const p = P(l.pid); return p ? `<div class="mute">${fmt(l.qty)} × ${esc(p.name)} ${esc(l.opt)}</div>` : ""; }).join("")}<b>${money(pricing(cart, "", "").sub)}</b>` : ""}
+      <a class="btn gh sm" style="margin-top:12px" href="#dash/customers">All customers</a></div>` : ""}
+      <div class="card"><p class="mute" style="font-size:14px;margin:0">In the demo, replies come from simple rules that know your products, prices, shipping and offers. In the real subscription, an AI assistant writes the reply.</p></div></div>
+  </div>`;
+  const th = $("#thread"); if (th) th.scrollTop = 1e9;
+}
+function customerSays(v, text) {
+  v.msgs.push({f:"c", t:text, at:now()});
+  if (v.mode === "ai") setTimeout(() => { v.msgs.push({f:"ai", t:aiReply(text, v), at:now()}); save(); go(); }, 700);
+  save();
+}
+
+// ===== DASHBOARD =====
+const DTABS = [["home","Home"],["orders","Orders"],["products","Products and stock"],["customers","Customers"],["offers","Offers"],["reports","Reports"],["settings","Settings"]];
+let orderFilter = "all";
+function rDash() {
+  const body = ({home:dHome, orders:dOrders, products:dProducts, customers:dCustomers, offers:dOffers, reports:dReports, settings:dSettings}[sub] || dHome)();
+  $("#app").innerHTML = `<div class="dwrap"><nav class="dnav">${DTABS.map(([k, t]) => `<a href="#dash/${k}" class="${k === sub ? "on" : ""}">${t}</a>`).join("")}</nav><div>${body}</div></div>`;
+  if (sub === "reports") done("report");
+  bindProductForm();
+}
+const live = () => S.orders.filter(o => o.status !== "x");
+function dHome() {
+  const L = live(); const today = new Date().toDateString();
+  const t = L.filter(o => new Date(o.at).toDateString() === today);
+  const low = S.products.filter(p => p.stock <= 3);
+  const waiting = S.convs.filter(v => v.msgs.at(-1)?.f === "c").length;
+  return `<h2>Hi, here’s the summary for ${esc(S.shop.name)}</h2>
+    <div class="kpis"><div class="kpi"><span>Orders today</span><b>${fmt(t.length)}</b></div><div class="kpi"><span>Sales today</span><b>${money(t.reduce((a, o) => a + o.total, 0))}</b></div>
+    <div class="kpi"><span>Orders awaiting confirmation</span><b>${fmt(S.orders.filter(o => o.status === "new").length)}</b></div><div class="kpi"><span>Messages awaiting a reply</span><b>${fmt(waiting)}</b></div></div>
+    <div class="g2"><div class="card"><h3>Latest orders</h3>${S.orders.slice(0, 5).map(o => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)"><span>#${o.no} ${esc(o.cust.name)}</span><span>${money(o.total)} <span class="st ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span></span></div>`).join("") || '<p class="mute">No orders yet. Try ordering from the store.</p>'}<a class="btn gh sm" style="margin-top:10px" href="#dash/orders">All orders</a></div>
+    <div class="card"><h3>Products running low</h3>${low.map(p => `<div class="row" style="justify-content:space-between;padding:6px 0"><span>${esc(p.name)}</span><span class="low">${fmt(p.stock)} left</span></div>`).join("") || '<p class="mute">Stock is fine.</p>'}<a class="btn gh sm" style="margin-top:10px" href="#dash/products">Stock</a></div></div>`;
+}
+function dOrders() {
+  const list = S.orders.filter(o => orderFilter === "all" || o.status === orderFilter);
+  return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Orders</h2><button class="btn sm" data-act="manual">+ Phone order</button></div>
+    <div class="chips" style="margin:12px 0">${[["all","All"], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button data-of="${k}" class="${orderFilter === k ? "on" : ""}">${t} (${fmt(k === "all" ? S.orders.length : S.orders.filter(o => o.status === k).length)})</button>`).join("")}</div>
+    <div class="tw"><table><thead><tr><th>No.</th><th>Customer</th><th>Governorate</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>
+    ${list.map(o => `<tr><td>#${o.no}<div class="mute" style="font-size:12px">${when(o.at)} • ${esc(o.src || "Store")}${o.sample ? " • sample" : ""}</div></td><td>${esc(o.cust.name)}<div class="mute" style="font-size:13px" dir="ltr">${esc(o.cust.phone)}</div></td><td>${esc(o.cust.gov)}</td><td><b>${money(o.total)}</b></td><td>${esc(o.pay)}</td><td><span class="st ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span>${o.carrier ? `<div class="mute" style="font-size:12px">${esc(o.carrier)}${o.track ? ` • <span dir="ltr">${esc(o.track)}</span>` : ""}</div>` : ""}</td>
+      <td><div class="row">${o.status === "new" ? `<button class="btn sm" data-ost="${o.id},ok">Confirm</button>` : o.status === "ok" ? `<button class="btn sm" data-shipdlg="${o.id}">Ship</button>` : o.status === "ship" ? `<button class="btn sm" data-ost="${o.id},done">Mark delivered</button>` : ""}
+      <button class="btn sm gh" data-inv="${o.id}">Invoice</button>${o.carrier ? `<button class="btn sm gh" data-trk="${o.id}">Tracking</button>` : ""}${["new","ok"].includes(o.status) ? `<button class="btn sm red" data-ost="${o.id},x">Cancel</button>` : ""}</div></td></tr>`).join("") || '<tr><td colspan="7" class="mute">No orders here.</td></tr>'}
+    </tbody></table></div>`;
+}
+function dProducts() {
+  return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Products and stock</h2><button class="btn sm" data-act="newprod">+ New product</button></div>
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>
+    ${S.products.map(p => `<tr><td style="width:56px">${thumb(p, 44)}</td><td><b>${esc(p.name)}</b>${p.opts.length ? `<div class="mute" style="font-size:13px">${p.opts.map(o => esc(o.label) + " " + money(o.price)).join(", ")}</div>` : ""}${p.amount ? `<div class="mute" style="font-size:13px">By quantity: ${money(p.amount.price)} per ${fmt(p.amount.per)} ${esc(p.amount.unit)}</div>` : ""}${Object.keys(p.spec || {}).length ? `<div class="mute" style="font-size:12px">${Object.entries(p.spec).map(([k, v]) => esc(k) + ": " + esc(v)).join(" • ")}</div>` : ""}</td><td>${esc(p.cat)}</td><td>${money(minPrice(p))}</td>
+      <td><div class="qty"><button data-stk="${p.id},1">+</button><span class="${p.stock <= 3 ? "low" : ""}">${fmt(p.stock)}</span><button data-stk="${p.id},-1">−</button></div></td>
+      <td><div class="row"><button class="btn sm gh" data-edit="${p.id}">Edit</button><button class="btn sm red" data-del="${p.id}">Delete</button></div></td></tr>`).join("")}
+    </tbody></table></div><p class="mute" style="margin-top:8px">Red = running low (3 or fewer). Store sales are deducted automatically. Products sold by quantity keep their stock in units (grams or meters).</p>
+    <div class="card" style="margin-top:16px"><h3>Add-ons</h3><p class="mute">Extras the customer picks with a product, each with its price. The price comes from here, not from the cart.</p>
+      ${S.addons.map(a => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)"><span><b>${esc(a.name)}</b> ${a.price ? money(a.price) : "Free"}${a.active ? "" : ' <span class="mute">(hidden)</span>'}</span><span class="row"><button class="btn sm gh" data-adtog="${a.id}">${a.active ? "Hide" : "Show"}</button><button class="btn sm red" data-addel="${a.id}">Delete</button></span></div>`).join("") || '<p class="mute">No add-ons yet.</p>'}
+      <div class="row" style="margin-top:10px"><input id="ad-n" placeholder="e.g. Gift wrapping" style="flex:2"><input id="ad-p" placeholder="Price" inputmode="numeric" style="flex:1"><button class="btn sm" data-act="addaddon">Add</button></div></div>`;
+}
+function dCustomers() {
+  const cs = customers(); const counts = {}; cs.forEach(c => counts[c.seg] = (counts[c.seg] || 0) + 1);
+  return `<h2>Customers</h2><p class="mute">Groups are assigned automatically from orders: VIP if they spent ${money(S.segs.vipSpend)} or more or placed ${fmt(S.segs.vipOrders)} orders, Loyal from ${fmt(S.segs.loyal)} orders, Repeat for two orders, and Interested if they messaged us but haven’t bought yet. You can change the numbers in Settings.</p>
+    <div class="kpis">${Object.entries(SEGS).map(([k, t]) => `<div class="kpi"><span class="seg ${k}">${t}</span><b>${fmt(counts[k] || 0)}</b><button class="btn sm gh" data-segmsg="${k}" ${counts[k] ? "" : "disabled"}>Send them an offer</button></div>`).join("")}</div>
+    <div class="tw"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Group</th><th>Orders</th><th>Spent</th><th>Last contact</th></tr></thead><tbody>
+    ${cs.map(c => `<tr><td>${esc(c.name)}</td><td dir="ltr" style="text-align:end">${esc(c.phone)}</td><td><span class="seg ${c.seg}">${SEGS[c.seg]}</span></td><td>${fmt(c.orders)}</td><td>${money(c.spend)}</td><td class="mute">${c.last ? when(c.last) : ""}</td></tr>`).join("") || '<tr><td colspan="6" class="mute">No customers yet.</td></tr>'}</tbody></table></div>`;
+}
+function dOffers() {
+  const o = S.offers;
+  return `<h2>Offers</h2><div class="g2">
+    <div class="card"><h3>Buy 2, get the 3rd free</h3><p class="mute">In every 3 items, the cheapest one is free.</p><button class="btn ${o.bogo ? "red" : ""}" data-act="bogo">${o.bogo ? "Stop the offer" : "Start the offer"}</button></div>
+    <div class="card"><h3>Free shipping</h3><p class="mute">For orders worth at least:</p><div class="row"><input id="free" inputmode="numeric" value="${o.freeOver || ""}" placeholder="e.g. 1000" style="flex:1"><button class="btn" data-act="free">Save</button></div><p class="mute" style="font-size:13px;margin-top:6px">Leave it empty to turn off free shipping.</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>Discount codes</h3>
+      <div class="row"><input id="c-code" placeholder="Code, e.g. EID20" style="flex:1"><input id="c-pct" inputmode="numeric" placeholder="Discount %" style="width:120px"><button class="btn" data-act="addcode">Add</button></div>
+      ${o.codes.map((c, i) => `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)"><span><b dir="ltr">${esc(c.code)}</b> • ${fmt(c.pct)}% off</span><span class="row"><button class="btn sm ${c.active ? "red" : ""}" data-code="${i}">${c.active ? "Stop" : "Start"}</button><button class="btn sm gh" data-rmcode="${i}">Delete</button></span></div>`).join("")}</div></div>
+    <p class="mute" style="margin-top:10px">Offers show in the store right away, and the assistant knows them and mentions them to customers.</p>`;
+}
+function dReports() {
+  const L = live(); const total = L.reduce((a, o) => a + o.total, 0);
+  const byP = {}, byG = {}; L.forEach(o => { o.lines.forEach(l => byP[l.name] = (byP[l.name] || 0) + l.qty); byG[o.cust.gov] = (byG[o.cust.gov] || 0) + o.total; });
+  const top = Object.entries(byP).sort((a, b) => b[1] - a[1]).slice(0, 6); const mx = Math.max(1, ...top.map(x => x[1]));
+  const gov = Object.entries(byG).sort((a, b) => b[1] - a[1]).slice(0, 6); const mg = Math.max(1, ...gov.map(x => x[1]));
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6 + i); const v = L.filter(o => new Date(o.at).toDateString() === d.toDateString()).reduce((a, o) => a + o.total, 0); return [d.toLocaleDateString("en-GB", {weekday:"short"}), v]; });
+  const md = Math.max(1, ...days.map(x => x[1]));
+  const cancelled = S.orders.filter(o => o.status === "x").length;
+  return `<h2>Reports</h2>
+    <div class="kpis"><div class="kpi"><span>Total sales</span><b>${money(total)}</b></div><div class="kpi"><span>Number of orders</span><b>${fmt(L.length)}</b></div><div class="kpi"><span>Average order</span><b>${money(L.length ? total / L.length : 0)}</b></div><div class="kpi"><span>Cancelled orders</span><b>${fmt(cancelled)}</b></div></div>
+    <div class="card" style="margin-bottom:14px"><h3>Sales, last 7 days</h3><div class="cols">${days.map(([d, v]) => `<div><span>${v ? fmt(v) : ""}</span><i style="height:${v / md * 100}%"></i><span class="mute">${d}</span></div>`).join("")}</div></div>
+    <div class="g2"><div class="card"><h3>Best sellers (items)</h3><div class="bars">${top.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><i style="width:${v / mx * 100}%"></i><span>${fmt(v)}</span></div>`).join("") || '<p class="mute">No data yet.</p>'}</div></div>
+    <div class="card"><h3>Sales by governorate</h3><div class="bars">${gov.map(([n, v]) => `<div class="bar"><span>${esc(n)}</span><i style="width:${v / mg * 100}%"></i><span>${fmt(v)}</span></div>`).join("") || '<p class="mute">No data yet.</p>'}</div></div></div>`;
+}
+function dSettings() {
+  return `<h2>Settings</h2><div class="g2">
+    <div class="card"><h3>Store</h3><label>Shop name<input id="st-name" value="${esc(S.shop.name)}"></label>
+      <div class="g2" style="margin-top:10px"><label>Main color<input type="color" id="st-p" value="${S.shop.p}"></label><label>Offers color<input type="color" id="st-a" value="${S.shop.a}"></label></div>
+      <button class="btn" style="margin-top:10px" data-act="saveshop">Save</button></div>
+    <div class="card"><h3>Shipping rates</h3>${Object.entries(ZONES).map(([k, t]) => `<label style="grid-template-columns:1fr 110px;align-items:center">${t}<input data-zone="${k}" inputmode="numeric" value="${S.ship[k]}"></label>`).join("")}<button class="btn" style="margin-top:10px" data-act="saveship">Save</button></div>
+    <div class="card"><h3>Shipping companies</h3><p class="mute">Choose companies by what they do best. When shipping, pick the company and enter the tracking number, and the customer follows the parcel with it.</p>
+      ${S.carriers.map(c => `<div class="row" style="justify-content:space-between;padding:5px 0"><span><b>${esc(c.name)}</b> <span class="mute" style="font-size:13px">${esc(c.spec)}</span></span><button class="btn sm gh" data-cartog="${c.id}">${c.on ? "On ✓" : "Off"}</button></div>`).join("") || '<p class="mute">No companies yet.</p>'}
+      <div class="row" style="margin-top:8px"><input id="car-n" placeholder="Company name" style="flex:1"><input id="car-s" placeholder="What it does best" style="flex:1"><button class="btn sm" data-act="addcar">Add</button></div></div>
+    <div class="card"><h3>Customer group rules</h3><label>VIP if they spent (EGP)<input id="sg-1" inputmode="numeric" value="${S.segs.vipSpend}"></label><label>Or number of orders for VIP<input id="sg-2" inputmode="numeric" value="${S.segs.vipOrders}"></label><label>Loyal from number of orders<input id="sg-3" inputmode="numeric" value="${S.segs.loyal}"></label><button class="btn" style="margin-top:10px" data-act="savesegs">Save</button></div>
+    <div class="card"><h3>Your data</h3><p class="mute">Everything is stored only on your device. You can download a copy and load it again.</p>
+      <div class="row"><button class="btn gh" data-act="export">Download a copy</button><label class="btn gh" style="display:inline-flex">Load a copy<input type="file" id="imp" accept="application/json" class="hide"></label></div>
+      <button class="btn red" style="margin-top:12px" data-act="reset">Delete everything and start over</button></div></div>`;
+}
+
+function invoice(o) {
+  modal(`<div id="inv"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(S.shop.name)}</h2><b>Invoice #${o.no}</b></div>
+    <p class="mute">${when(o.at)}${S.shop.phone ? " • " + esc(S.shop.phone) : ""}</p>
+    <p><b>${esc(o.cust.name)}</b> • <span dir="ltr">${esc(o.cust.phone)}</span><br>${esc(o.cust.gov)}, ${esc(o.cust.addr)}</p>
+    <table><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>${o.lines.map(l => `<tr><td>${esc(l.name)} ${esc(l.opt)}</td><td>${fmt(l.qty)}</td><td>${money(l.unit)}</td><td>${money(l.unit * l.qty)}</td></tr>`).join("")}</tbody></table>
+    <div class="tot"><div><span>Products</span><span>${money(o.sub)}</span></div>${o.bogo ? `<div><span>3rd item free</span><span>− ${money(o.bogo)}</span></div>` : ""}${o.disc ? `<div><span>Code ${esc(o.code)}</span><span>− ${money(o.disc)}</span></div>` : ""}<div><span>Shipping</span><span>${money(o.ship)}</span></div><div class="big"><span>Total</span><span>${money(o.total)}</span></div></div>
+    <p class="mute">Payment: ${esc(o.pay)}${o.carrier ? ` • Shipped with ${esc(o.carrier)}${o.track ? ", tracking number " + esc(o.track) : ""}` : ""}</p></div>
+    <div class="row noprint"><button class="btn" onclick="print()">Print</button><button class="btn gh" data-act="closemodal">Close</button></div>`);
+}
+function modal(html) { $("#modal").innerHTML = `<div class="modal" data-act="closemodal"><div data-stop>${html}</div></div>`; bindProductForm(); }
+function closeModal() { $("#modal").innerHTML = ""; }
+
+// ===== TASKS =====
+let tasksOpen = innerWidth > 900;
+function renderTasks() {
+  // The open panel sits over the bottom of the page; leave room so nothing under it is unreachable.
+  document.body.classList.toggle("tasks-open", S.setup >= 3 && tasksOpen);
+  if (S.setup < 3) { $("#tasks").innerHTML = ""; return; }
+  const n = TASKS.filter(t => S.tasks[t[0]]).length;
+  $("#tasks").innerHTML = `${tasksOpen ? `<div class="body"><b>Try the whole system</b><ul>${TASKS.map(([k, t]) => `<li class="${S.tasks[k] ? "d" : ""}"><i>${S.tasks[k] ? "✓" : ""}</i><span>${t}</span></li>`).join("")}</ul>
+    ${n === TASKS.length ? '<p style="margin:8px 0 0"><b>You’ve tried everything!</b> Your real store will be just like this, with your name and domain.</p><a class="btn go" style="width:100%;margin-top:8px" href="./#join">Get your first month free</a>' : ""}</div>` : ""}
+    <button class="head" data-act="tasks"><span>Demo tasks ${fmt(n)}/${fmt(TASKS.length)}</span><span class="bar2"><i style="width:${n / TASKS.length * 100}%"></i></span><span>${tasksOpen ? "▾" : "▴"}</span></button>`;
+}
+
+// ===== EVENTS =====
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act],[data-kind],[data-del],[data-pal],[data-cat],[data-add],[data-pick],[data-q],[data-conv],[data-mode],[data-of],[data-ost],[data-inv],[data-stk],[data-edit],[data-code],[data-rmcode],[data-segmsg],[data-view],[data-sf],[data-addon],[data-shipdlg],[data-trk],[data-adtog],[data-addel],[data-cartog]");
+  if (!el) return;
+  if (e.target.closest("[data-stop]") && el.matches(".sheet,.modal")) return;
+  const d = el.dataset;
+  if (d.kind) { if ($("#s-name")) { S.shop.name = $("#s-name").value.trim(); S.shop.phone = $("#s-phone").value.trim(); } S.shop.kind = d.kind; save(); return go(); }
+  if (d.del) { if (!confirmInline(el)) return; S.products = S.products.filter(p => p.id !== d.del); S.cart = S.cart.filter(l => l.pid !== d.del); save(); return go(); }
+  if (d.pal) { [S.shop.p, S.shop.a] = d.pal.split(","); save(); return go(); }
+  if (d.cat) { storeCat = d.cat; return go(); }
+  if (d.view) { const p = P(d.view); storeSheet = {t:"view", pid:p.id, addons:[], amt:p.amount ? p.amount.min : 0}; return go(); }
+  if (d.add) { const p = P(d.add); if (p.opts.length > 1 || p.amount || S.addons.some(a => a.active)) storeSheet = {t:"view", pid:p.id, addons:[], amt:p.amount ? p.amount.min : 0}; else addCart(p.id, p.opts[0]?.label || ""); return go(); }
+  if (d.pick) { const ad = storeSheet.addons || []; addCart(storeSheet.pid, d.pick, ad); if (ad.length) done("special"); storeSheet = null; return go(); }
+  if (d.addon) { const ad = storeSheet.addons || (storeSheet.addons = []); const i = ad.indexOf(d.addon); if (i < 0) ad.push(d.addon); else ad.splice(i, 1); return go(); }
+  if (d.sf !== undefined) { if (!d.sf) storeFilter = null; else { const [k, v] = d.sf.split("|"); storeFilter = {k, v}; done("special"); } return go(); }
+  if (d.shipdlg) { const o = S.orders.find(o => o.id === d.shipdlg); const cs = S.carriers.filter(c => c.on); return modal(`<h3>Ship order #${o.no}</h3><label>Shipping company<select id="sh-car">${cs.map(c => `<option>${esc(c.name)}</option>`).join("")}<option value="">No company</option></select></label><label style="margin-top:8px">Tracking number (if any)<input id="sh-trk" dir="ltr" placeholder="BST-12345"></label><p class="mute">The customer will see the company, the tracking number and its status. If the company is connected, the status updates on its own.</p><div class="row"><button class="btn" data-act="doship" data-oid="${o.id}">Ship</button><button class="btn gh" data-act="closemodal">Cancel</button></div>`); }
+  if (d.trk) { const o = S.orders.find(o => o.id === d.trk); return modal(`<h3>Tracking for order #${o.no}</h3><p>${esc(o.carrier)}${o.track ? ` • tracking number <b dir="ltr">${esc(o.track)}</b>` : ""}</p>${(o.events || []).slice().reverse().map(e => `<div class="trk"><b>${esc(e.t)}</b> <span class="mute">${when(e.at)}</span></div>`).join("")}<p class="mute">This is exactly what the customer sees on their order tracking page.</p><div class="row">${o.status === "ship" ? `<button class="btn sm" data-act="trkstep" data-oid="${o.id}">Simulate: the company sent “Out for delivery”</button>` : ""}<button class="btn gh" data-act="closemodal">Close</button></div>`); }
+  if (d.adtog) { const a = S.addons.find(a => a.id === d.adtog); a.active = !a.active; save(); return go(); }
+  if (d.addel) { if (!confirmInline(el)) return; S.addons = S.addons.filter(a => a.id !== d.addel); save(); return go(); }
+  if (d.cartog) { const c = S.carriers.find(c => c.id === d.cartog); c.on = !c.on; save(); return go(); }
+  if (d.q) { const [i, k] = d.q.split(",").map(Number); S.cart[i].qty += k; if (S.cart[i].qty <= 0) S.cart.splice(i, 1); syncShopperCart(); save(); return go(); }
+  if (d.conv) { curConv = d.conv; draft = ""; return go(); }
+  if (d.mode) { const v = S.convs.find(x => x.id === curConv); v.mode = d.mode; if (d.mode === "ai" && v.msgs.at(-1)?.f === "c") { v.msgs.push({f:"ai", t:aiReply(v.msgs.at(-1).t, v), at:now()}); done("ai"); } save(); return go(); }
+  if (d.of) { orderFilter = d.of; return go(); }
+  if (d.ost) { const [id, st] = d.ost.split(","); const o = S.orders.find(o => o.id === id); if (st === "x") { if (!confirmInline(el)) return; o.lines.forEach(l => { const p = P(l.pid); if (p) p.stock += lineUses(l); }); } if (st === "done" && o.carrier) (o.events = o.events || []).push({t:"Delivered", at:now()}); o.status = st; if (st === "ship" || st === "done") done("confirm"); save(); toast(`Order #${o.no}: ${STATUS[st][0]}`); return go(); }
+  if (d.inv) return invoice(S.orders.find(o => o.id === d.inv));
+  if (d.stk) { const [id, k] = d.stk.split(","); const p = P(id); p.stock = Math.max(0, p.stock + Number(k)); save(); return go(); }
+  if (d.edit) return modal(`<h3>Edit product</h3>${productForm(P(d.edit))}`);
+  if (d.code) { const c = S.offers.codes[+d.code]; c.active = !c.active; save(); return go(); }
+  if (d.rmcode) { S.offers.codes.splice(+d.rmcode, 1); save(); return go(); }
+  if (d.segmsg) { const n = customers().filter(c => c.seg === d.segmsg).length; const off = offerText(); return modal(`<h3>Message to the “${SEGS[d.segmsg]}” group (${fmt(n)} customers)</h3><textarea id="segtxt">Hello from ${esc(S.shop.name)}! As one of our valued customers: ${esc(off[0] || "our new collection is in, and we would love to see you")}.</textarea><p class="mute">In the real subscription, the message is sent on Messenger or WhatsApp to every customer in the group. Here it’s only simulated.</p><div class="row"><button class="btn" data-act="segsend">Send (simulated)</button><button class="btn gh" data-act="closemodal">Cancel</button></div>`); }
+  const a = d.act;
+  if (a === "closesheet") { if (e.target.closest("[data-stop]") && el.classList.contains("sheet")) return; storeSheet = null; return go(); }
+  if (a === "closemodal") { if (e.target.closest("[data-stop]") && el.classList.contains("modal")) return; return closeModal(); }
+  if (a === "s1") { const n = $("#s-name").value.trim(); if (!n) return toast("Enter the shop name."); S.shop.name = n; S.shop.phone = $("#s-phone").value.trim(); S.setup = 1; save(); return go(); }
+  if (a === "back") { S.setup--; save(); return go(); }
+  if (a === "sample") { const s = SAMPLES[S.shop.kind]; s.items.forEach(([n, c, o, st, de, pr, ex]) => S.products.push(mkProduct(n, c, o, st, de, pr, ex))); seedKindExtras(); save(); toast("Sample products added. Edit them as you like."); return go(); }
+  if (a === "bulk") { const rows = $("#bulk").value.split("\n").map(r => r.split(/\s+[-–]\s+|\s*[|،]\s*/)).filter(r => r[0] && r[0].trim()); let n = 0; rows.forEach(r => { const pr = num(r[1]); if (pr > 0) { S.products.push(mkProduct(r[0].trim(), "", [], num(r[2]) || 10, "", pr)); n++; } }); if (!n) return toast("One product per line: name - price - quantity"); done("product"); save(); toast(`${fmt(n)} products added.`); return go(); }
+  if (a === "addopt") return $("#opts").insertAdjacentHTML("beforeend", optRow());
+  if (a === "rmopt") return el.closest(".opt").remove();
+  if (a === "s2") { S.setup = 2; save(); return go(); }
+  if (a === "finish") { S.shop.p = $("#c-p").value; S.shop.a = $("#c-a").value; S.setup = 3; seedKindExtras(); seedConvs(); seedOrders(); save(); location.hash = "store"; toast("Your store is live! Try buying as a customer."); return; }
+  if (a === "reset") { if (!confirmInline(el)) return; localStorage.removeItem(KEY); S = blank(); storeSheet = null; curConv = null; location.hash = "setup"; return go(); }
+  if (a === "cart") { storeSheet = {t:"cart", code:storeSheet?.code}; return go(); }
+  if (a === "code") { storeSheet.code = $("#code").value; return go(); }
+  if (a === "checkout") { storeSheet = {t:"checkout", code:storeSheet.code, f:{}}; return go(); }
+  if (a === "otp" || (a === "place" && S.manual && !storeSheet.otp)) {
+    const f = {name:$("#o-name").value.trim(), phone:$("#o-phone").value.trim(), addr:$("#o-addr").value.trim(), pay:$("#o-pay").value}; const gov = $("#o-gov").value;
+    storeSheet.f = f; storeSheet.gov = gov;
+    const digits = f.phone.replace(/[٠-٩]/g, x => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g, "");
+    if (!f.name || !f.addr || !gov) { go(); return toast("Fill in the name, governorate and address."); }
+    if (!/^01[0125]\d{8}$/.test(digits)) { go(); return toast("The mobile number must be 11 digits starting with 010, 011, 012 or 015."); }
+    f.phone = digits;
+    if (S.manual) return placeOrder();
+    storeSheet.otp = String(1000 + Math.floor(Math.random() * 9000)); return go();
+  }
+  if (a === "place") return placeOrder();
+  if (a === "chat") { storeSheet = {t:"chat"}; go(); const i = $("#chat-in"); if (i) i.focus(); return; }
+  if (a === "send-c") {
+    const t = $("#chat-in").value.trim(); if (!t) return;
+    let v = shopperConv();
+    if (!v) { v = {id:uid(), name:"Website visitor", phone:"", ch:"Website", mode:"human", msgs:[], cart:[]}; S.convs.unshift(v); S.shopper = v.id; }
+    v.cart = S.cart.map(l => ({...l}));
+    customerSays(v, t); go(); setTimeout(() => { const i = $("#chat-in"); if (i) i.focus(); }, 750); return;
+  }
+  if (a === "endmanual") { S.manual = false; S.cart = []; save(); return go(); }
+  if (a === "newconv") { const names = ["Yasmin Khaled","Mohamed Reda","Noura Ibrahim","Omar Hassan"]; const v = {id:uid(), name:names[S.convs.length % names.length] + " (sample)", phone:"", ch:["Messenger","Instagram","WhatsApp"][S.convs.length % 3], mode:"human", msgs:[]}; S.convs.unshift(v); curConv = v.id; save(); go(); $("#as-c").focus(); return; }
+  if (a === "as-c") { const t = $("#as-c").value.trim(); if (!t) return; const v = S.convs.find(x => x.id === curConv); draft = ""; customerSays(v, t); return go(); }
+  if (a === "suggest") { const v = S.convs.find(x => x.id === curConv); const last = [...v.msgs].reverse().find(m => m.f === "c"); draft = aiReply(last ? v.msgs.filter(m => m.f === "c").slice(-2).map(m => m.t).join(" ") : "", v); go(); $("#reply").focus(); return; }
+  if (a === "send-s") { const t = $("#reply").value.trim(); if (!t) return; const v = S.convs.find(x => x.id === curConv); v.msgs.push({f:"s", t, at:now()}); if (draft) done("ai"); draft = ""; save(); return go(); }
+  if (a === "manual") { S.manual = true; S.cart = []; storeSheet = null; save(); location.hash = "store"; toast("Add the products the customer asked for, then open the cart."); return; }
+  if (a === "newprod") return modal(`<h3>New product</h3>${productForm()}`);
+  if (a === "bogo") { S.offers.bogo = !S.offers.bogo; if (S.offers.bogo) done("offer"); save(); return go(); }
+  if (a === "free") { S.offers.freeOver = num($("#free").value); if (S.offers.freeOver) done("offer"); save(); toast("Saved."); return go(); }
+  if (a === "addcode") { const c = $("#c-code").value.trim().toUpperCase().replace(/\s/g, ""); const p = num($("#c-pct").value); if (!c || !(p > 0 && p <= 90)) return toast("Enter the code and a discount from 1 to 90%."); if (S.offers.codes.some(x => x.code === c)) return toast("This code already exists."); S.offers.codes.push({code:c, pct:p, active:true}); done("offer"); save(); return go(); }
+  if (a === "segsend") { closeModal(); return toast("Sent (simulated)."); }
+  if (a === "addamt") { const s = storeSheet; addCart(s.pid, "", s.addons || [], s.amt); done("special"); storeSheet = null; return go(); }
+  if (a === "doship") { const o = S.orders.find(o => o.id === el.dataset.oid); o.carrier = $("#sh-car").value; o.track = $("#sh-trk").value.trim().toUpperCase().replace(/\s+/g, ""); o.status = "ship"; o.events = o.carrier ? [{t:"Shipment registered", at:now()}, {t:"The shipping company picked up the order", at:now()}] : []; if (o.carrier) done("track"); done("confirm"); save(); closeModal(); toast(`Order #${o.no}: shipped${o.carrier ? " with " + o.carrier : ""}`); return go(); }
+  if (a === "trkstep") { const o = S.orders.find(o => o.id === el.dataset.oid); o.events.push({t:"Out for delivery", at:now()}); save(); closeModal(); toast("The status updated for the customer."); return go(); }
+  if (a === "addaddon") { const n = $("#ad-n").value.trim(), pr = num($("#ad-p").value); if (!n) return toast("Enter the add-on name."); S.addons.push({id:uid(), name:n, price:pr, active:true}); save(); return go(); }
+  if (a === "addcar") { const n = $("#car-n").value.trim(); if (!n) return toast("Enter the company name."); S.carriers.push({id:uid(), name:n, spec:$("#car-s").value.trim() || "Shipping", on:true}); save(); return go(); }
+  if (a === "saveshop") { S.shop.name = $("#st-name").value.trim() || S.shop.name; S.shop.p = $("#st-p").value; S.shop.a = $("#st-a").value; done("theme"); save(); toast("Saved. Open the store to see the colors."); return go(); }
+  if (a === "saveship") { document.querySelectorAll("[data-zone]").forEach(i => S.ship[i.dataset.zone] = num(i.value)); save(); toast("Saved."); return go(); }
+  if (a === "savesegs") { S.segs = {vipSpend:num($("#sg-1").value) || 3000, vipOrders:num($("#sg-2").value) || 5, loyal:num($("#sg-3").value) || 3}; save(); toast("Saved."); return go(); }
+  if (a === "export") { const b = new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}); const u = URL.createObjectURL(b); const l = document.createElement("a"); l.href = u; l.download = "matjar-demo.json"; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
+  if (a === "tasks") { tasksOpen = !tasksOpen; return renderTasks(); }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id === "imp") { try { const d = JSON.parse(await e.target.files[0].text()); if (!d || !Array.isArray(d.products)) throw 0; S = Object.assign(blank(), d); save(); toast("Loaded."); go(); } catch { toast("This file isn’t a copy of the demo."); } }
+  if (e.target.id === "c-p" || e.target.id === "c-a") { S.shop.p = $("#c-p").value; S.shop.a = $("#c-a").value; done("theme"); save(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "amt" || !storeSheet) return;
+  storeSheet.amt = num(e.target.value); const caret = e.target.value.length; go();
+  const i = $("#amt"); if (i) { i.focus(); i.setSelectionRange(caret, caret); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { storeSheet = null; closeModal(); return go(); }
+  if (e.key !== "Enter") return;
+  const id = e.target.id; const map = {"chat-in":"send-c", "as-c":"as-c", "code":"code"};
+  if (map[id]) { e.preventDefault(); document.querySelector(`[data-act="${map[id]}"]`)?.click(); }
+});
+function addCart(pid, opt, addons, amt) {
+  const p = P(pid); const want = {pid, opt, qty:1, addons:addons ? [...addons] : [], ...(amt ? {amt} : {})};
+  const inCart = S.cart.filter(l => l.pid === pid).reduce((a, l) => a + lineUses(l), 0);
+  if (inCart + lineUses(want) > p.stock) return toast(`Only ${fmt(p.stock)}${p.amount ? " " + p.amount.unit : ""} of ${p.name} available.`);
+  const l = S.cart.find(l => sameLine(l, want)); if (l) l.qty++; else S.cart.push(want);
+  syncShopperCart(); save(); toast(`${p.name} added to cart`);
+}
+function syncShopperCart() { const v = shopperConv(); if (v) v.cart = S.cart.map(l => ({...l})); }
+function confirmInline(el) { if (el.dataset.sure) return true; el.dataset.sure = "1"; const t = el.textContent; el.textContent = "Sure? Tap again"; setTimeout(() => { if (el.isConnected) { el.textContent = t; delete el.dataset.sure; } }, 3000); return false; }
+
+{ const t = new URLSearchParams(location.search).get("type"); if (t && S.setup === 0 && (SAMPLES[t] || t === "other")) { S.shop.kind = t; save(); } }
+go();
+})();
+</script>
+</body>
+</html>
