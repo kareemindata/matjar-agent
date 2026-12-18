@@ -4,18 +4,21 @@
 <link rel="alternate" hreflang="ar" href="./">
 <link rel="alternate" hreflang="en" href="en/">
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231faa59%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2315803d%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matjar Agent للمتاجر</title>
-<meta name="claude:search" content="صفحة تعريفية عربية لخدمة Matjar Agent: متجر أونلاين جاهز مع داشبورد إدارة ومساعد ذكي للرد على العملاء. فيها المميزات، خطوات الإعداد، الباقات وعرض الإطلاق، وفورم اشتراك. تصميم أخضر وأبيض بصورة موبايل لمتجر ومحادثة. Landing page, SaaS pricing page, e-commerce platform website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#0c0c0e,#eef3f0);--mute:light-dark(#4b5a52,#a9b8b0);--green:#1faa59;--deep:light-dark(#0f6b37,#0b3d21);--soft:light-dark(#eaf7ef,#14211a);--amber:#f0a020;--line:light-dark(#d9e6de,#24332b);--card:light-dark(#ffffff,#151d19)}
+/* Local stand-in, sized to the web font, so text does not reflow when the web font arrives. */
+@font-face{font-family:"Plex Arabic Fallback";src:local("Tahoma");font-weight:400;size-adjust:89%}
+@font-face{font-family:"Plex Arabic Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");font-weight:700;size-adjust:87%}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#0c0c0e,#eef3f0);--mute:light-dark(#4b5a52,#a9b8b0);--green:#15803d;--green-ink:light-dark(#15803d,#4ade80);--deep:light-dark(#0f6b37,#0b3d21);--soft:light-dark(#eaf7ef,#14211a);--amber:#f0a020;--line:light-dark(#d9e6de,#24332b);--card:light-dark(#ffffff,#151d19)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic","Plex Arabic Fallback",Tahoma,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
 .band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
@@ -44,9 +47,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 /* hero */
 .hero{background:var(--green);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero p{font-size:clamp(17px,1.6vw,20px);opacity:.95}
+.hero p{font-size:clamp(17px,1.6vw,20px)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.hero .note{font-size:14px;opacity:.9;margin-top:14px}
+.hero .note{font-size:14px;margin-top:14px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* phone mock-up */
@@ -72,7 +75,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 .float b{display:block;font-size:20px}
 .f1{top:14%;inset-inline-start:0}
 .f2{bottom:12%;inset-inline-end:0}
-.f2 b{color:var(--green)}
+.f2 b{color:var(--green-ink)}
 @media(max-width:420px){.float{display:none}}
 
 /* problem → answer */
@@ -90,12 +93,12 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 .pair{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
 .pair s{display:block;color:var(--mute);text-decoration:none;margin-bottom:8px}
 .pair s::before{content:"قبل: ";font-weight:700}
-.pair strong::before{content:"مع Matjar Agent: ";color:var(--green)}
+.pair strong::before{content:"مع Matjar Agent: ";color:var(--green-ink)}
 
 /* features */
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
 .f{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.f .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--green);display:grid;place-items:center;margin-bottom:12px}
+.f .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--green-ink);display:grid;place-items:center;margin-bottom:12px}
 .f .ic svg{width:26px;height:26px}
 .f p{color:var(--mute);margin:0;font-size:16px}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
@@ -110,12 +113,12 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px;align-items:stretch}
 .plan{display:flex;flex-direction:column;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
-.plan.top{border:2px solid var(--green);box-shadow:0 20px 40px -24px rgba(31,170,89,.6)}
+.plan.top{border:2px solid var(--green);box-shadow:0 20px 40px -24px rgba(21,128,61,.55)}
 .plan .price{font-size:40px;font-weight:700;line-height:1;margin:6px 0 4px}
 .plan .price small{font-size:16px;font-weight:500;color:var(--mute)}
 .plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
 .plan li{padding:7px 0;border-bottom:1px dashed var(--line);padding-inline-start:28px;position:relative}
-.plan li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:16px;height:9px;border-inline-start:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:16px;height:9px;border-inline-start:3px solid var(--green-ink);border-bottom:3px solid var(--green-ink);transform:rotate(-45deg)}
 .plan .btn{width:100%}
 .badge{align-self:flex-start;background:var(--green);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
 
@@ -168,6 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </nav>
 
+<main>
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
@@ -179,16 +183,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       </div>
       <p class="note">الإعداد ونقل منتجاتك علينا. من غير عقد، وتلغي في أي وقت.</p>
       <p class="note">جرّب قبل ما تشترك: اعمل متجر تجريبي بمنتجاتك، واطلب منه كأنك عميل، وأدِره من الداشبورد. ببلاش ومن غير تسجيل.</p>
-      <div class="ktabs" id="heroTabs" role="group" aria-label="شوف المتجر حسب نشاطك"></div>
+      <div class="ktabs" id="heroTabs" role="group" aria-label="شوف المتجر حسب نشاطك"><button type="button" data-k="clothes" aria-pressed="true">ملابس</button><button type="button" data-k="food" aria-pressed="false">أكل وحلويات</button><button type="button" data-k="fragrance" aria-pressed="false">عطور</button><button type="button" data-k="electronics" aria-pressed="false">إلكترونيات</button><button type="button" data-k="beauty" aria-pressed="false">تجميل وعناية</button><button type="button" data-k="other" aria-pressed="false">حاجة تانية</button></div>
     </div>
     <div class="stage" aria-label="شكل المتجر والمحادثة على الموبايل">
       <div class="phone">
         <div class="screen">
-          <div class="sbar"><span id="heroShop">متجرك</span> <span id="heroOffer">اشتري ٢ والتالت هدية</span></div>
-          <div class="grid" id="heroGrid"></div>
+          <div class="sbar"><span id="heroShop">بوتيك ليلى</span> <span id="heroOffer">شحن مجاني فوق ٨٠٠ ج</span></div>
+          <div class="grid" id="heroGrid"><div class="prod"><div class="tile" style="background:#e9b44c" aria-hidden="true">👕</div><b>تيشيرت قطن</b><em>٢٥٠ ج</em></div><div class="prod"><div class="tile" style="background:#6aa7e8" aria-hidden="true">👖</div><b>جينز مستقيم</b><em>٥٥٠ ج</em></div><div class="prod"><div class="tile" style="background:#9a72d6" aria-hidden="true">👗</div><b>فستان صيفي</b><em>٦٩٠ ج</em></div><div class="prod"><div class="tile" style="background:#4fbf7d" aria-hidden="true">🧥</div><b>هودي شتوي</b><em>٦٢٠ ج</em></div></div>
           <div class="chat">
-            <div class="msg me" id="heroQ"></div>
-            <div class="msg ai" id="heroA"></div>
+            <div class="msg me" id="heroQ">عندكم قميص كتان مقاس L؟</div>
+            <div class="msg ai" id="heroA">أيوه يا فندم، القميص الكتان متاح مقاس L بـ٤٥٠ ج، وعليه تغليف هدية بـ٢٠ ج لو حابب. أضيفه للسلة؟</div>
           </div>
         </div>
       </div>
@@ -302,11 +306,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <section class="band" id="faq" style="background:var(--soft)">
   <div class="wrap" id="qa"><h2>أسئلة بتتسأل كتير</h2></div>
 </section>
+</main>
 
 <footer class="band">
   <div class="wrap">
     <a class="logo" href="#top"><i>م</i>Matjar Agent</a>
-    <span>متجر أونلاين + داشبورد + مساعد ذكي، للمحلات.</span>
+    <span>متجر أونلاين + داشبورد + مساعد ذكي، للمحلات في مصر.</span>
     <a href="en/" hreflang="en" lang="en">English</a>
     <a href="#join">ابدأ مجانًا</a>
   </div>

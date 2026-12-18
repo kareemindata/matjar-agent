@@ -2,13 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231faa59%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2315803d%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try Matjar Agent: full demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f4f8f5;--ink:#0c0c0e;--mute:#55635b;--green:#1faa59;--deep:#0f6b37;--soft:#eaf7ef;--amber:#f0a020;--line:#d9e6de;--card:#fff;--red:#c62828;--p:#0f6b37;--a:#f0a020}
+:root{color-scheme:light;--bg:#f4f8f5;--ink:#0c0c0e;--mute:#55635b;--green:#15803d;--deep:#0f6b37;--soft:#eaf7ef;--amber:#f0a020;--line:#d9e6de;--card:#fff;--red:#c62828;--p:#0f6b37;--a:#f0a020}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",Tahoma,system-ui,sans-serif}
 h1,h2,h3{margin:0 0 .5em;line-height:1.2}
@@ -41,9 +41,28 @@ label{display:grid;gap:4px;font-weight:500;font-size:15px}
 .tabs{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
 .tabs a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px;opacity:.85}
 .tabs a.on{background:rgba(255,255,255,.16);opacity:1}
-@media(max-width:700px){.top{position:static}.top .in{padding:8px 12px;gap:6px}.tabs{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow:auto}.tabs a{white-space:nowrap;padding:6px 10px;font-size:14px}.top .btn.go{margin-inline-start:auto}.note{font-size:13px}}
+@media(max-width:700px){.top{position:static}.top .in{padding:8px 12px;gap:6px}.tabs{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow:auto}.tabs a{flex:none;white-space:nowrap;padding:6px 10px;font-size:14px}.top .btn.go{margin-inline-start:auto}.note{font-size:13px}}
 .note{background:#fff8e6;border-bottom:1px solid #f3dfa6;font-size:14px;padding:8px 16px;text-align:center}
-main{max-width:1300px;margin:auto;padding:18px 16px 120px}
+#app{max-width:1300px;margin:auto;padding:18px 16px 120px}
+
+/* screen-reader-only text */
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* errors sit next to their field */
+.ferr{color:var(--red);font-size:14px;font-weight:700}
+[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.formerr{background:#fdecea;color:var(--red);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0}
+.formerr:empty{display:none}
+/* on phones, tables become one card per row so every button stays on screen */
+@media(max-width:700px){
+.tw.cards{border:0;border-radius:0;overflow:visible}
+.tw.cards table,.tw.cards tbody,.tw.cards td{display:block;background:none}
+.tw.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.tw.cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.tw.cards td{border:0;padding:0}
+.tw.cards td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.tw.cards td.wide,.tw.cards td[colspan]{grid-column:1/-1}
+.tw.cards td:empty{display:none}
+}
 
 .lang{color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:4px 10px}
 
@@ -71,7 +90,7 @@ main{max-width:1300px;margin:auto;padding:18px 16px 120px}
 @media(max-width:520px){.screen{border-radius:16px;border:1px solid var(--line)}}
 .sh{background:var(--p);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
 .sh b{font-size:18px;margin-inline-end:auto}
-.cartbtn{position:relative;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700}
+.cartbtn{position:relative;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700}
 .cartbtn em{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--a);color:#1a1200;font-style:normal;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
 .strip{background:var(--a);color:#1a1200;text-align:center;font-weight:700;font-size:14px;padding:5px}
 .sbody{flex:1;overflow:auto;padding:12px}
@@ -131,7 +150,7 @@ main{max-width:1300px;margin:auto;padding:18px 16px 120px}
 .dwrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:860px){.dwrap{grid-template-columns:minmax(0,1fr)}}
 .dnav{display:grid;gap:4px;position:sticky;top:76px}
-@media(max-width:860px){.dnav{position:static;grid-auto-flow:column;overflow:auto}}
+@media(max-width:860px){.dnav{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow:auto}}
 .dnav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
 .dnav a.on{background:var(--deep);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
@@ -173,9 +192,9 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><div class="in">
+<header class="top"><div class="in">
   <a class="logo" href="./"><i>م</i>Matjar Agent</a><span class="demo-tag">Demo</span>
-  <nav class="tabs" id="tabs">
+  <nav class="tabs" id="tabs" aria-label="Demo steps">
     <a href="#setup">1. Set up your store</a>
     <a href="#store">2. Store</a>
     <a href="#inbox">3. Messages</a>
@@ -183,12 +202,15 @@ th{font-size:13px;color:var(--mute);font-weight:700}
   </nav>
   <a class="lang" href="../demo.html" hreflang="ar" lang="ar">العربية</a>
   <a class="btn go sm" href="./#join">Sign up, first month free</a>
-</div></div>
+</div></header>
+<main>
+<h1 class="sr">Matjar Agent demo: try the store and the dashboard yourself</h1>
 <div class="note">This is a full trial of the system. Everything you enter is saved only on your device and is never sent anywhere. The code messages and the assistant here are simulated.</div>
-<main id="app"></main>
-<div class="tasks" id="tasks"></div>
-<div id="toast" role="status"></div>
+<div id="app"></div>
 <div id="modal"></div>
+</main>
+<aside class="tasks" id="tasks" aria-label="Demo tasks"></aside>
+<div id="toast" role="status"></div>
 
 <script>
 (() => {
@@ -203,6 +225,28 @@ const now = () => Date.now();
 const when = t => new Date(t).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"});
 const norm = s => String(s).toLowerCase().replace(/[ً-ْ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+
+// Errors go next to the field they belong to: red outline, a short message, and focus on the first one.
+function fieldErrs(scope, errs) {
+  scope.querySelectorAll(".ferr").forEach(x => x.remove());
+  scope.querySelectorAll("[aria-invalid]").forEach(x => { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); });
+  errs = errs.filter(([el]) => el);
+  errs.forEach(([el, msg]) => {
+    const id = (el.id || "f-" + el.name) + "-err";
+    el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", id);
+    // inside the label (keeps the layout) but out of the field's name; read as its description
+    el.insertAdjacentHTML("afterend", `<span class="ferr" id="${id}" aria-hidden="true">${esc(msg)}</span>`);
+  });
+  if (errs.length) errs[0][0].focus();
+  return errs.length > 0;
+}
+function formErr(t) { const el = $("#o-err"); if (el) el.textContent = t; else toast(t); }
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (!el.getAttribute || el.getAttribute("aria-invalid") !== "true") return;
+  const m = document.getElementById(el.getAttribute("aria-describedby")); if (m) m.remove();
+  el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby");
+});
 
 const GOVS = [
   ["Cairo","a"],["Giza","a"],["Qalyubia","a"],["Alexandria","b"],["Beheira","c"],["Gharbia","c"],["Monufia","c"],["Dakahlia","c"],["Sharqia","c"],["Kafr El Sheikh","c"],["Damietta","c"],["Port Said","c"],["Ismailia","c"],["Suez","c"],["Faiyum","d"],["Beni Suef","d"],["Minya","d"],["Assiut","d"],["Sohag","d"],["Qena","d"],["Luxor","d"],["Aswan","e"],["Red Sea","e"],["Matrouh","e"],["New Valley","e"],["North Sinai","e"],["South Sinai","e"]];
@@ -472,10 +516,9 @@ function bindProductForm() {
   f.onsubmit = async e => {
     e.preventDefault();
     const fd = new FormData(f); const name = String(fd.get("name")).trim();
-    if (!name) return toast("Enter the product name.");
     const opts = [...f.querySelectorAll(".opt")].map(r => ({label:r.querySelector("[data-ol]").value.trim(), price:num(r.querySelector("[data-op]").value)})).filter(o => o.label && o.price > 0);
     const price = num(fd.get("price")) || (opts[0] ? opts[0].price : 0);
-    if (!price) return toast("Enter the product’s price, or add a size with its price.");
+    if (fieldErrs(f, [[!name && f.querySelector('[name="name"]'), "Enter the product name."], [!price && f.querySelector('[name="price"]'), "Enter the product’s price, or add a size with its price."]])) return;
     const img = await readImage(fd.get("img") && fd.get("img").size ? fd.get("img") : null);
     const id = f.dataset.id;
     if (id) { const p = P(id); Object.assign(p, {name, cat:String(fd.get("cat")).trim(), price, opts, stock:num(fd.get("stock")), desc:String(fd.get("desc")).trim()}); if (img) p.img = img; closeModal(); toast("Saved."); }
@@ -514,7 +557,7 @@ function rStore() {
   const noteVals = kind.notesSearch ? [...new Map(inCat.flatMap(allNotes).map(n => [noteKey(n), n])).values()].slice(0, 10) : [];
   const cartN = S.cart.reduce((a, l) => a + l.qty, 0);
   const offers = offerText();
-  $("#app").innerHTML = `<div class="storewrap">
+  $("#app").innerHTML = `<h2 class="sr">Your store, as customers see it</h2><div class="storewrap">
     <div class="phone"><div class="screen" id="screen">
       <div class="sh"><b>${esc(S.shop.name)}</b><button class="cartbtn" data-act="cart">Cart${cartN ? `<em>${fmt(cartN)}</em>` : ""}</button></div>
       ${offers.length ? `<div class="strip">${esc(offers.join(" • "))}</div>` : ""}
@@ -577,10 +620,11 @@ function sheetHTML() {
       <label>Full address<input id="o-addr" value="${esc(f.addr || "")}" autocomplete="off"></label>
       <label>Payment method<select id="o-pay">${["Cash on delivery","InstaPay","Vodafone Cash"].map(x => `<option ${f.pay === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
       <div class="tot"><div><span>Products</span><span>${money(pr.sub)}</span></div>${pr.bogo ? `<div><span>3rd item free</span><span>− ${money(pr.bogo)}</span></div>` : ""}${pr.disc ? `<div><span>Code</span><span>− ${money(pr.disc)}</span></div>` : ""}<div><span>Shipping</span><span>${s.gov ? (pr.freeShip ? "Free" : money(pr.ship)) : "Choose a governorate"}</span></div><div class="big"><span>Total</span><span>${money(pr.total)}</span></div></div>
+      <div class="formerr" id="o-err" role="alert"></div>
       ${s.otp ? `<div class="sms">📱 Text message to the customer’s phone: your order confirmation code from ${esc(S.shop.name)} is <b>${s.otp}</b><br><small>In the demo the message shows here instead of being sent.</small></div>
         <label>Enter the code<input id="o-otp" inputmode="numeric" maxlength="4"></label>
         <button class="btn" style="width:100%;margin-top:8px;background:var(--p)" data-act="place">Confirm order</button>`
-      : `<div class="err out" id="o-err"></div><button class="btn" style="width:100%;background:var(--p)" data-act="${S.manual ? "place" : "otp"}">${S.manual ? "Place order" : "Send me the confirmation code"}</button>`}
+      : `<button class="btn" style="width:100%;background:var(--p)" data-act="${S.manual ? "place" : "otp"}">${S.manual ? "Place order" : "Send me the confirmation code"}</button>`}
       <button class="btn gh" style="width:100%;margin-top:8px" data-act="cart">Back to cart</button></div></div>`;
   }
   if (s.t === "ok") {
@@ -602,9 +646,9 @@ function msgHTML(m) { return `<div class="m ${m.f}">${esc(m.t)}<small>${m.f === 
 
 function placeOrder() {
   const s = storeSheet; const f = s.f;
-  if (!S.manual && (!$("#o-otp") || $("#o-otp").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim() !== s.otp)) return toast("Wrong code. Check the message above.");
+  if (!S.manual && (!$("#o-otp") || $("#o-otp").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim() !== s.otp)) return fieldErrs($(".sheet"), [[$("#o-otp"), "That code doesn’t match. Enter the code from the message above."]]);
   // re-check stock at placement time
-  for (const l of S.cart) { const p = P(l.pid); const want = S.cart.filter(x => x.pid === l.pid).reduce((a, x) => a + lineUses(x), 0); if (!p || p.stock < want) return toast(`${p ? p.name : "Product"}: only ${fmt(p ? p.stock : 0)} available.`); }
+  for (const l of S.cart) { const p = P(l.pid); const want = S.cart.filter(x => x.pid === l.pid).reduce((a, x) => a + lineUses(x), 0); if (!p || p.stock < want) return formErr(`${p ? p.name : "Product"}: only ${fmt(p ? p.stock : 0)} available.`); }
   const pr = pricing(S.cart, s.gov, s.code || "");
   const o = {id:uid(), no:S.nextNo++, at:now(), cust:{name:f.name, phone:f.phone, gov:s.gov, addr:f.addr}, lines:S.cart.map(l => { const p = P(l.pid); return {...l, name:p.name, opt:lineLabel(l), unit:lineUnit(l)}; }), sub:pr.sub, bogo:pr.bogo, disc:pr.disc, code:pr.codeOk ? pr.codeOk.code : "", ship:pr.ship, total:pr.total, pay:f.pay, status:"new", src:S.manual ? "Phone" : "Store"};
   for (const l of S.cart) P(l.pid).stock -= lineUses(l);
@@ -649,7 +693,7 @@ const DTABS = [["home","Home"],["orders","Orders"],["products","Products and sto
 let orderFilter = "all";
 function rDash() {
   const body = ({home:dHome, orders:dOrders, products:dProducts, customers:dCustomers, offers:dOffers, reports:dReports, settings:dSettings}[sub] || dHome)();
-  $("#app").innerHTML = `<div class="dwrap"><nav class="dnav">${DTABS.map(([k, t]) => `<a href="#dash/${k}" class="${k === sub ? "on" : ""}">${t}</a>`).join("")}</nav><div>${body}</div></div>`;
+  $("#app").innerHTML = `<div class="dwrap"><nav class="dnav" aria-label="Dashboard sections">${DTABS.map(([k, t]) => `<a href="#dash/${k}" class="${k === sub ? "on" : ""}">${t}</a>`).join("")}</nav><div>${body}</div></div>`;
   if (sub === "reports") done("report");
   bindProductForm();
 }
@@ -669,18 +713,18 @@ function dOrders() {
   const list = S.orders.filter(o => orderFilter === "all" || o.status === orderFilter);
   return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Orders</h2><button class="btn sm" data-act="manual">+ Phone order</button></div>
     <div class="chips" style="margin:12px 0">${[["all","All"], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button data-of="${k}" class="${orderFilter === k ? "on" : ""}">${t} (${fmt(k === "all" ? S.orders.length : S.orders.filter(o => o.status === k).length)})</button>`).join("")}</div>
-    <div class="tw"><table><thead><tr><th>No.</th><th>Customer</th><th>Governorate</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>
-    ${list.map(o => `<tr><td>#${o.no}<div class="mute" style="font-size:12px">${when(o.at)} • ${esc(o.src || "Store")}${o.sample ? " • sample" : ""}</div></td><td>${esc(o.cust.name)}<div class="mute" style="font-size:13px" dir="ltr">${esc(o.cust.phone)}</div></td><td>${esc(o.cust.gov)}</td><td><b>${money(o.total)}</b></td><td>${esc(o.pay)}</td><td><span class="st ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span>${o.carrier ? `<div class="mute" style="font-size:12px">${esc(o.carrier)}${o.track ? ` • <span dir="ltr">${esc(o.track)}</span>` : ""}</div>` : ""}</td>
-      <td><div class="row">${o.status === "new" ? `<button class="btn sm" data-ost="${o.id},ok">Confirm</button>` : o.status === "ok" ? `<button class="btn sm" data-shipdlg="${o.id}">Ship</button>` : o.status === "ship" ? `<button class="btn sm" data-ost="${o.id},done">Mark delivered</button>` : ""}
+    <div class="tw cards"><table><thead><tr><th>No.</th><th>Customer</th><th>Governorate</th><th>Total</th><th>Payment</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+    ${list.map(o => `<tr><td class="wide">#${o.no}<div class="mute" style="font-size:12px">${when(o.at)} • ${esc(o.src || "Store")}${o.sample ? " • sample" : ""}</div></td><td data-l="Customer">${esc(o.cust.name)}<div class="mute" style="font-size:13px" dir="ltr">${esc(o.cust.phone)}</div></td><td data-l="Governorate">${esc(o.cust.gov)}</td><td data-l="Total"><b>${money(o.total)}</b></td><td data-l="Payment">${esc(o.pay)}</td><td data-l="Status"><span class="st ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span>${o.carrier ? `<div class="mute" style="font-size:12px">${esc(o.carrier)}${o.track ? ` • <span dir="ltr">${esc(o.track)}</span>` : ""}</div>` : ""}</td>
+      <td class="wide"><div class="row">${o.status === "new" ? `<button class="btn sm" data-ost="${o.id},ok">Confirm</button>` : o.status === "ok" ? `<button class="btn sm" data-shipdlg="${o.id}">Ship</button>` : o.status === "ship" ? `<button class="btn sm" data-ost="${o.id},done">Mark delivered</button>` : ""}
       <button class="btn sm gh" data-inv="${o.id}">Invoice</button>${o.carrier ? `<button class="btn sm gh" data-trk="${o.id}">Tracking</button>` : ""}${["new","ok"].includes(o.status) ? `<button class="btn sm red" data-ost="${o.id},x">Cancel</button>` : ""}</div></td></tr>`).join("") || '<tr><td colspan="7" class="mute">No orders here.</td></tr>'}
     </tbody></table></div>`;
 }
 function dProducts() {
   return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Products and stock</h2><button class="btn sm" data-act="newprod">+ New product</button></div>
-    <div class="tw" style="margin-top:12px"><table><thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>
-    ${S.products.map(p => `<tr><td style="width:56px">${thumb(p, 44)}</td><td><b>${esc(p.name)}</b>${p.opts.length ? `<div class="mute" style="font-size:13px">${p.opts.map(o => esc(o.label) + " " + money(o.price)).join(", ")}</div>` : ""}${p.amount ? `<div class="mute" style="font-size:13px">By quantity: ${money(p.amount.price)} per ${fmt(p.amount.per)} ${esc(p.amount.unit)}</div>` : ""}${Object.keys(p.spec || {}).length ? `<div class="mute" style="font-size:12px">${Object.entries(p.spec).map(([k, v]) => esc(k) + ": " + esc(v)).join(" • ")}</div>` : ""}</td><td>${esc(p.cat)}</td><td>${money(minPrice(p))}</td>
-      <td><div class="qty"><button data-stk="${p.id},1">+</button><span class="${p.stock <= 3 ? "low" : ""}">${fmt(p.stock)}</span><button data-stk="${p.id},-1">−</button></div></td>
-      <td><div class="row"><button class="btn sm gh" data-edit="${p.id}">Edit</button><button class="btn sm red" data-del="${p.id}">Delete</button></div></td></tr>`).join("")}
+    <div class="tw cards" style="margin-top:12px"><table><thead><tr><th><span class="sr">Image</span></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+    ${S.products.map(p => `<tr><td style="width:56px">${thumb(p, 44)}</td><td><b>${esc(p.name)}</b>${p.opts.length ? `<div class="mute" style="font-size:13px">${p.opts.map(o => esc(o.label) + " " + money(o.price)).join(", ")}</div>` : ""}${p.amount ? `<div class="mute" style="font-size:13px">By quantity: ${money(p.amount.price)} per ${fmt(p.amount.per)} ${esc(p.amount.unit)}</div>` : ""}${Object.keys(p.spec || {}).length ? `<div class="mute" style="font-size:12px">${Object.entries(p.spec).map(([k, v]) => esc(k) + ": " + esc(v)).join(" • ")}</div>` : ""}</td><td data-l="Category">${esc(p.cat)}</td><td data-l="Price">${money(minPrice(p))}</td>
+      <td data-l="Stock"><div class="qty"><button data-stk="${p.id},1">+</button><span class="${p.stock <= 3 ? "low" : ""}">${fmt(p.stock)}</span><button data-stk="${p.id},-1">−</button></div></td>
+      <td class="wide"><div class="row"><button class="btn sm gh" data-edit="${p.id}">Edit</button><button class="btn sm red" data-del="${p.id}">Delete</button></div></td></tr>`).join("")}
     </tbody></table></div><p class="mute" style="margin-top:8px">Red = running low (3 or fewer). Store sales are deducted automatically. Products sold by quantity keep their stock in units (grams or meters).</p>
     <div class="card" style="margin-top:16px"><h3>Add-ons</h3><p class="mute">Extras the customer picks with a product, each with its price. The price comes from here, not from the cart.</p>
       ${S.addons.map(a => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)"><span><b>${esc(a.name)}</b> ${a.price ? money(a.price) : "Free"}${a.active ? "" : ' <span class="mute">(hidden)</span>'}</span><span class="row"><button class="btn sm gh" data-adtog="${a.id}">${a.active ? "Hide" : "Show"}</button><button class="btn sm red" data-addel="${a.id}">Delete</button></span></div>`).join("") || '<p class="mute">No add-ons yet.</p>'}
@@ -690,8 +734,8 @@ function dCustomers() {
   const cs = customers(); const counts = {}; cs.forEach(c => counts[c.seg] = (counts[c.seg] || 0) + 1);
   return `<h2>Customers</h2><p class="mute">Groups are assigned automatically from orders: VIP if they spent ${money(S.segs.vipSpend)} or more or placed ${fmt(S.segs.vipOrders)} orders, Loyal from ${fmt(S.segs.loyal)} orders, Repeat for two orders, and Interested if they messaged us but haven’t bought yet. You can change the numbers in Settings.</p>
     <div class="kpis">${Object.entries(SEGS).map(([k, t]) => `<div class="kpi"><span class="seg ${k}">${t}</span><b>${fmt(counts[k] || 0)}</b><button class="btn sm gh" data-segmsg="${k}" ${counts[k] ? "" : "disabled"}>Send them an offer</button></div>`).join("")}</div>
-    <div class="tw"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Group</th><th>Orders</th><th>Spent</th><th>Last contact</th></tr></thead><tbody>
-    ${cs.map(c => `<tr><td>${esc(c.name)}</td><td dir="ltr" style="text-align:end">${esc(c.phone)}</td><td><span class="seg ${c.seg}">${SEGS[c.seg]}</span></td><td>${fmt(c.orders)}</td><td>${money(c.spend)}</td><td class="mute">${c.last ? when(c.last) : ""}</td></tr>`).join("") || '<tr><td colspan="6" class="mute">No customers yet.</td></tr>'}</tbody></table></div>`;
+    <div class="tw cards"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Group</th><th>Orders</th><th>Spent</th><th>Last contact</th></tr></thead><tbody>
+    ${cs.map(c => `<tr><td class="wide">${esc(c.name)}</td><td data-l="Mobile" dir="ltr" style="text-align:end">${esc(c.phone)}</td><td data-l="Group"><span class="seg ${c.seg}">${SEGS[c.seg]}</span></td><td data-l="Orders">${fmt(c.orders)}</td><td data-l="Spent">${money(c.spend)}</td><td data-l="Last contact" class="mute">${c.last ? when(c.last) : ""}</td></tr>`).join("") || '<tr><td colspan="6" class="mute">No customers yet.</td></tr>'}</tbody></table></div>`;
 }
 function dOffers() {
   const o = S.offers;
@@ -768,7 +812,7 @@ document.addEventListener("click", async e => {
   if (d.cat) { storeCat = d.cat; return go(); }
   if (d.view) { const p = P(d.view); storeSheet = {t:"view", pid:p.id, addons:[], amt:p.amount ? p.amount.min : 0}; return go(); }
   if (d.add) { const p = P(d.add); if (p.opts.length > 1 || p.amount || S.addons.some(a => a.active)) storeSheet = {t:"view", pid:p.id, addons:[], amt:p.amount ? p.amount.min : 0}; else addCart(p.id, p.opts[0]?.label || ""); return go(); }
-  if (d.pick) { const ad = storeSheet.addons || []; addCart(storeSheet.pid, d.pick, ad); if (ad.length) done("special"); storeSheet = null; return go(); }
+  if (d.pick !== undefined) { const ad = storeSheet.addons || []; addCart(storeSheet.pid, d.pick, ad); if (ad.length) done("special"); storeSheet = null; return go(); }
   if (d.addon) { const ad = storeSheet.addons || (storeSheet.addons = []); const i = ad.indexOf(d.addon); if (i < 0) ad.push(d.addon); else ad.splice(i, 1); return go(); }
   if (d.sf !== undefined) { if (!d.sf) storeFilter = null; else { const [k, v] = d.sf.split("|"); storeFilter = {k, v}; done("special"); } return go(); }
   if (d.shipdlg) { const o = S.orders.find(o => o.id === d.shipdlg); const cs = S.carriers.filter(c => c.on); return modal(`<h3>Ship order #${o.no}</h3><label>Shipping company<select id="sh-car">${cs.map(c => `<option>${esc(c.name)}</option>`).join("")}<option value="">No company</option></select></label><label style="margin-top:8px">Tracking number (if any)<input id="sh-trk" dir="ltr" placeholder="BST-12345"></label><p class="mute">The customer will see the company, the tracking number and its status. If the company is connected, the status updates on its own.</p><div class="row"><button class="btn" data-act="doship" data-oid="${o.id}">Ship</button><button class="btn gh" data-act="closemodal">Cancel</button></div>`); }
@@ -790,7 +834,7 @@ document.addEventListener("click", async e => {
   const a = d.act;
   if (a === "closesheet") { if (e.target.closest("[data-stop]") && el.classList.contains("sheet")) return; storeSheet = null; return go(); }
   if (a === "closemodal") { if (e.target.closest("[data-stop]") && el.classList.contains("modal")) return; return closeModal(); }
-  if (a === "s1") { const n = $("#s-name").value.trim(); if (!n) return toast("Enter the shop name."); S.shop.name = n; S.shop.phone = $("#s-phone").value.trim(); S.setup = 1; save(); return go(); }
+  if (a === "s1") { const n = $("#s-name").value.trim(); if (!n) return fieldErrs($("#app"), [[$("#s-name"), "Enter the shop name."]]); S.shop.name = n; S.shop.phone = $("#s-phone").value.trim(); S.setup = 1; save(); return go(); }
   if (a === "back") { S.setup--; save(); return go(); }
   if (a === "sample") { const s = SAMPLES[S.shop.kind]; s.items.forEach(([n, c, o, st, de, pr, ex]) => S.products.push(mkProduct(n, c, o, st, de, pr, ex))); seedKindExtras(); save(); toast("Sample products added. Edit them as you like."); return go(); }
   if (a === "bulk") { const rows = $("#bulk").value.split("\n").map(r => r.split(/\s+[-–]\s+|\s*[|،]\s*/)).filter(r => r[0] && r[0].trim()); let n = 0; rows.forEach(r => { const pr = num(r[1]); if (pr > 0) { S.products.push(mkProduct(r[0].trim(), "", [], num(r[2]) || 10, "", pr)); n++; } }); if (!n) return toast("One product per line: name - price - quantity"); done("product"); save(); toast(`${fmt(n)} products added.`); return go(); }
@@ -806,8 +850,12 @@ document.addEventListener("click", async e => {
     const f = {name:$("#o-name").value.trim(), phone:$("#o-phone").value.trim(), addr:$("#o-addr").value.trim(), pay:$("#o-pay").value}; const gov = $("#o-gov").value;
     storeSheet.f = f; storeSheet.gov = gov;
     const digits = f.phone.replace(/[٠-٩]/g, x => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g, "");
-    if (!f.name || !f.addr || !gov) { go(); return toast("Fill in the name, governorate and address."); }
-    if (!/^01[0125]\d{8}$/.test(digits)) { go(); return toast("The mobile number must be 11 digits starting with 010, 011, 012 or 015."); }
+    const bad = [];
+    if (!f.name) bad.push(["o-name", "Enter the name."]);
+    if (!/^01[0125]\d{8}$/.test(digits)) bad.push(["o-phone", f.phone ? "The number must be 11 digits and start with 010, 011, 012 or 015." : "Enter the mobile number."]);
+    if (!gov) bad.push(["o-gov", "Choose the governorate."]);
+    if (!f.addr) bad.push(["o-addr", "Enter the full address."]);
+    if (bad.length) { go(); formErr("Some details are missing. Check the fields marked in red."); return fieldErrs($(".sheet"), bad.map(([id, m]) => [$("#" + id), m])); }
     f.phone = digits;
     if (S.manual) return placeOrder();
     storeSheet.otp = String(1000 + Math.floor(Math.random() * 9000)); return go();
