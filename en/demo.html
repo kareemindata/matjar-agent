@@ -2,11 +2,11 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2315803d%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232F6BFF%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try Matjar Agent: full demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Marcellus&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f4f8f5;--ink:#0c0c0e;--mute:#55635b;--green:#15803d;--deep:#0f6b37;--soft:#eaf7ef;--amber:#f0a020;--line:#d9e6de;--card:#fff;--red:#c62828;--p:#0f6b37;--a:#f0a020}
 *{box-sizing:border-box;min-width:0}
@@ -190,6 +190,104 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 #toast.show{opacity:1}
 @media print{body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;inset:0;padding:20px}.noprint{display:none!important}}
 </style>
+<style>
+:root{--display:"Marcellus",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* ── Midnight theme for the demo: black and sapphire blue, like the landing page.
+   The phone screen stays light: it is the shop's own storefront, in the shop's colors. */
+:root{color-scheme:dark;
+  --black:#000;--night:#0A0C11;--panel:#0F1218;--panel-2:#151922;--line-d:rgba(255,255,255,.1);
+  --white:#F5F7FB;--text:#C7CDD8;--quiet:#8A93A4;--blue:#2F6BFF;--blue-hi:#5A8BFF;--blue-text:#8EAEFF;
+  --bg:var(--black);--ink:var(--white);--mute:var(--quiet);--green:var(--blue);--deep:var(--blue);--soft:rgba(47,107,255,.14);
+  --amber:var(--blue);--line:var(--line-d);--card:var(--panel);--red:#FF8A8A}
+body{background:var(--black);color:var(--text);font-family:var(--body)}
+h1,h2,.logo{font-family:var(--display);font-weight:500;color:var(--white)}
+h3{color:var(--white)}
+.btn{background:var(--blue);color:#fff;border-radius:10px}
+.btn:hover{background:var(--blue-hi)}
+.btn.go{background:var(--blue);color:#fff}
+.btn.gh{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.gh:hover{box-shadow:inset 0 0 0 1px var(--white)}
+.btn.red{background:rgba(255,90,90,.12);color:#FF9C9C}
+:focus-visible{outline:2px solid var(--blue-hi)}
+input,select,textarea{background:var(--black);border:1px solid var(--line-d);color:var(--white)}
+input::placeholder,textarea::placeholder{color:#6B7384}
+.card{background:var(--panel);border-color:var(--line-d)}
+.pill{background:var(--soft);color:var(--blue-text)}
+.formerr{background:rgba(255,90,90,.12)}
+
+/* top bar and notice */
+.top{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d)}
+.logo i{background:var(--blue);color:#fff}
+.demo-tag{background:var(--soft);color:var(--blue-text)}
+.tabs a{color:var(--text)}
+.tabs a.on{background:rgba(255,255,255,.08);color:var(--white)}
+.lang{border:1px solid var(--line-d)}
+.note{background:var(--night);border-bottom:1px solid var(--line-d);color:var(--quiet)}
+
+/* setup */
+.steps span{background:var(--panel-2)}
+.steps span.on{background:var(--blue)}
+.kinds button{background:var(--panel);border:1px solid var(--line-d);color:var(--white)}
+.kinds button.on{border-color:var(--blue);background:var(--soft)}
+.pli{background:var(--panel);border-color:var(--line-d)}
+
+/* the phone: a light storefront inside a dark room */
+.phone{background:#000;box-shadow:0 40px 90px -30px rgba(47,107,255,.45),inset 0 0 0 1px #262a33}
+.screen{--ink:#0B0D12;--mute:#5B6474;--line:#E3E6EC;--card:#fff;--soft:#EEF3FF;--red:#C62828;color:#0B0D12;background:#fff}
+.screen input,.screen select,.screen textarea{background:#fff;border:1.5px solid #E3E6EC;color:#0B0D12}
+.screen .btn.gh{color:#0B0D12;box-shadow:inset 0 0 0 1.5px #E3E6EC}
+.screen .btn.red{background:#fdecea;color:#C62828}
+.screen .formerr{background:#fdecea}
+.screen h3{color:#0B0D12}
+
+/* side cards */
+.side .card{background:var(--panel)}
+
+/* messages */
+.m.c{background:var(--panel-2);color:var(--white)}
+.m.s{background:rgba(47,107,255,.18);color:var(--white)}
+.m.ai{background:rgba(47,107,255,.18);border-color:var(--blue);color:var(--white)}
+.screen .m.c{background:#F0F2F6;color:#0B0D12}
+.screen .m.s,.screen .m.ai{background:#EEF3FF;color:#0B0D12}
+.cv{background:var(--panel);border:1px solid var(--line-d);color:var(--text)}
+.cv b{color:var(--white)}
+.cv.on{border-color:var(--blue);background:var(--soft)}
+.switch{border-color:var(--line-d)}
+.switch button{background:var(--panel);color:var(--text)}
+.switch button.on{background:var(--blue);color:#fff}
+.draft{background:var(--night);border:1px dashed var(--blue)}
+
+/* dashboard */
+.dnav a{color:var(--text)}
+.dnav a:hover{color:var(--white)}
+.dnav a.on{background:var(--blue);color:#fff}
+.kpi{background:var(--panel);border-color:var(--line-d)}
+.kpi b{color:var(--white);font-family:var(--display);font-weight:500}
+table{background:var(--panel);color:var(--text)}
+td b,td strong{color:var(--white)}
+.tw{border-color:var(--line-d)}
+.tw.cards tr{background:var(--panel);border-color:var(--line-d)}
+.bar i,.cols i{background:var(--blue)}
+.low{color:#FF9C9C}
+.modal>div{background:var(--panel);color:var(--text);border:1px solid var(--line-d)}
+.chips button{background:var(--panel);border:1px solid var(--line-d);color:var(--text)}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.screen .chips button{background:#fff;border:1.5px solid #E3E6EC;color:#0B0D12}
+.screen .chips button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.qty button{background:var(--panel-2);border-color:var(--line-d);color:var(--white)}
+.screen .qty button{background:#fff;border-color:#E3E6EC;color:#0B0D12}
+
+/* tasks and toast */
+.tasks .head{background:var(--panel-2);border:1px solid var(--line-d)}
+.tasks .head .bar2{background:rgba(255,255,255,.1)}
+.tasks .head .bar2 i{background:var(--blue)}
+.tasks .body{background:var(--panel);border-color:var(--line-d);box-shadow:0 20px 50px -20px #000}
+.tasks li.d i{background:var(--blue);border-color:var(--blue)}
+#toast{background:var(--white);color:#000}
+.strip,.cartbtn em{color:var(--a-ink,#1a1200)}
+.pc .btn{background:var(--a);color:var(--a-ink,#1a1200)}
+.pc .btn:hover{filter:brightness(1.1)}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -322,7 +420,7 @@ const CARRIERS = [
 const SAMPLE_PEOPLE = [["Mona Adel","01001234501","Cairo"],["Ahmed Samir","01101234502","Alexandria"],["Sara Mahmoud","01201234503","Assiut"],["Karim Fathy","01501234504","Giza"],["Heba Youssef","01001234505","Dakahlia"]];
 
 function blank() {
-  return {v:1, setup:0, shop:{name:"", kind:"perfume", phone:"", p:"#0f6b37", a:"#f0a020"}, products:[], orders:[], convs:[], nextNo:1001,
+  return {v:1, setup:0, shop:{name:"", kind:"perfume", phone:"", p:"#0B0D12", a:"#2F6BFF"}, products:[], orders:[], convs:[], nextNo:1001,
     offers:{bogo:false, freeOver:0, codes:[]}, ship:{a:50, b:60, c:65, d:80, e:100}, segs:{vipSpend:3000, vipOrders:5, loyal:3},
     tasks:{}, cart:[], shopper:null, manual:false, addons:[], carriers:[]};
 }
@@ -335,7 +433,7 @@ function save() {
 }
 function done(k) { if (!S.tasks[k]) { S.tasks[k] = 1; save(); renderTasks(); const t = TASKS.find(x => x[0] === k); if (t) toast("✓ " + t[1]); } }
 const P = id => S.products.find(p => p.id === id);
-function colorFor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(150deg,hsl(${h} 60% 62%),hsl(${(h + 40) % 360} 55% 42%))`; }
+function colorFor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; const hue = 205 + h % 30, lit = 46 + h % 14; return `linear-gradient(150deg,hsl(${hue} 85% ${lit}%),hsl(${hue + 15} 60% 12%))`; }
 function thumb(p, size) { const sz = size ? `width:${size}px;height:${size}px;` : ""; return p.img ? `<div class="th" style="${sz}background-image:url('${p.img}')"></div>` : `<div class="th" style="${sz}background:${colorFor(p.name)}">${esc(p.name.trim()[0] || "?")}</div>`; }
 function priceOf(p, opt) { if (p.opts.length) { const o = p.opts.find(o => o.label === opt) || p.opts[0]; return o.price; } return p.price; }
 function minPrice(p) { return p.opts.length ? Math.min(...p.opts.map(o => o.price)) : p.price; }
@@ -449,7 +547,14 @@ function go() {
   renderTasks();
 }
 window.addEventListener("hashchange", go);
-function applyTheme() { document.documentElement.style.setProperty("--p", S.shop.p); document.documentElement.style.setProperty("--a", S.shop.a); }
+function applyTheme() {
+  const st = document.documentElement.style;
+  st.setProperty("--p", S.shop.p); st.setProperty("--a", S.shop.a);
+  // Text on the accent color: dark on light accents (gold, yellow), white on dark ones (blue).
+  const h = String(S.shop.a || "").replace("#", ""), n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+  const lum = isNaN(n) ? 1 : (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+  st.setProperty("--a-ink", lum > 0.6 ? "#1a1200" : "#fff");
+}
 
 // ===== SETUP =====
 let wizKind = null;
@@ -479,7 +584,7 @@ function rSetup() {
       <div class="row" style="margin-top:18px"><button class="btn gh" data-act="back">Back</button><button class="btn" data-act="s2" ${S.products.length ? "" : "disabled"}>Next: look</button></div></div>`;
   } else {
     h = `<div class="card"><h2>Choose your store’s colors</h2><p class="mute">You can change them later from the dashboard.</p>
-      <div class="row">${[["#0f6b37","#f0a020"],["#1b2a4a","#d4a24c"],["#7a1f3d","#f2c14e"],["#222222","#c9a227"],["#0e5e6f","#ff7a59"],["#5b2ea8","#ffd166"]].map(([p, a]) => `<button data-pal="${p},${a}" title="Colors" style="width:64px;height:64px;border-radius:14px;border:3px solid ${S.shop.p === p ? "#000" : "transparent"};background:linear-gradient(135deg,${p} 60%,${a} 60%);cursor:pointer"></button>`).join("")}</div>
+      <div class="row">${[["#0B0D12","#2F6BFF"],["#0f6b37","#f0a020"],["#1b2a4a","#d4a24c"],["#7a1f3d","#f2c14e"],["#222222","#c9a227"],["#0e5e6f","#ff7a59"],["#5b2ea8","#ffd166"]].map(([p, a]) => `<button data-pal="${p},${a}" title="Colors" style="width:64px;height:64px;border-radius:14px;border:3px solid ${S.shop.p === p ? "#000" : "transparent"};background:linear-gradient(135deg,${p} 60%,${a} 60%);cursor:pointer"></button>`).join("")}</div>
       <div class="g2" style="margin-top:12px"><label>Main color<input type="color" id="c-p" value="${S.shop.p}"></label><label>Offers color<input type="color" id="c-a" value="${S.shop.a}"></label></div>
       <div class="row" style="margin-top:18px"><button class="btn gh" data-act="back">Back</button><button class="btn go" data-act="finish">Open my store</button></div></div>`;
   }
