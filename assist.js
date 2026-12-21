@@ -13,6 +13,9 @@
   "use strict";
   var D = window.MatjarDemo;
   if (!D) return;
+  // The Gemini-backed helper (workers/demo-assistant). Empty = guided replies only.
+  // Buttons always stay instant and free; typed messages go to the model when this is set.
+  var AI_URL = window.MATJAR_ASSIST_URL || "https://matjar-demo-assistant.matjar-demo-assistant.workers.dev";
   var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
 
   /* ---------- words ---------- */
@@ -22,6 +25,10 @@
     title: "Store assistant",
     close: "Close",
     footer: "A free guided assistant inside the demo. It runs on your device and sends nothing anywhere.",
+    footerAI: "Free. Typed messages are answered by Google Gemini, so don't type personal details. The buttons work on your device.",
+    helloAI: " You can also write me any question about your store.",
+    thinking: "Thinking…",
+    noteAI: " Except what you type to the store assistant: it goes to Google Gemini so it can answer.",
     hello: "Hi! I can help you start your store. Want me to build it for you, or suggest and let you choose?",
     doIt: "Build it for me",
     suggest: "Suggest, I'll choose",
@@ -82,6 +89,10 @@
     title: "مساعد المتجر",
     close: "اقفل",
     footer: "مساعد مجاني جوه الديمو، بيشتغل على جهازك ومش بيبعت أي حاجة لأي مكان.",
+    footerAI: "مجاني. الرسايل اللي بتكتبها بيرد عليها Google Gemini، فمتكتبش بيانات شخصية. الزراير بتشتغل على جهازك.",
+    helloAI: " وتقدر كمان تكتبلي أي سؤال عن متجرك.",
+    thinking: "بفكّر…",
+    noteAI: " ما عدا اللي بتكتبه لمساعد المتجر: بيروح لـ Google Gemini عشان يرد عليك.",
     hello: "أهلًا! أنا هنا أساعدك تبدأ متجرك. تحب أعمله لك أنا، ولا أقترح عليك وإنت تختار؟",
     doIt: "اعمله إنت",
     suggest: "اقترح عليّا وأنا أختار",
@@ -181,6 +192,7 @@
     beauty: { lux: ["أتيليه الجلو", "طقوس", "مخملية"], young: ["جلو أب", "بلاش بوكس", "لمعة"], simple: ["رف العناية", "بشرتك", "جلو يومي"] },
     other: { lux: ["بيت الصنعة", "أيادي", "صنعة فاخرة"], young: ["من إيدي", "هاند ميد", "ستوديو صغير"], simple: ["ركن الهاند ميد", "حاجات بسيطة", "صنعة"] }
   };
+  var TASK_TARGETS = ["#store", "#inbox", "#dash", "#dash/products", "#dash/orders", "#dash/offers", "#dash/reports", "#dash/settings", "#setup"];
   var TASK_GO = { product: "#dash/products", order: "#store", confirm: "#dash/orders", ai: "#inbox", offer: "#dash/offers", theme: "#dash/settings", report: "#dash/reports", special: "#store", track: "#dash/orders" };
 
   /* ---------- helpers ---------- */
@@ -254,14 +266,19 @@
   panel.innerHTML = '<div class="as-head"><i aria-hidden="true">م</i><b>' + esc(T.title) + '</b><button type="button" class="as-x" aria-label="' + esc(T.close) + '">×</button></div>' +
     '<div class="as-log" aria-live="polite"></div>' +
     '<form class="as-form"><textarea rows="1" aria-label="' + esc(T.typeHere) + '" placeholder="' + esc(T.typeHere) + '"></textarea><button type="submit">' + esc(T.send) + "</button></form>" +
-    '<p class="as-foot">' + esc(T.footer) + "</p>";
+    '<p class="as-foot">' + esc(AI_URL ? T.footerAI : T.footer) + "</p>";
+  // The demo's banner promises nothing leaves the device; say plainly what does when the model is on.
+  var note = document.querySelector("main .note");
+  if (AI_URL && note) note.appendChild(document.createTextNode(T.noteAI));
   document.body.appendChild(fab);
   document.body.appendChild(panel);
   var log = panel.querySelector(".as-log"), input = panel.querySelector("textarea");
 
   function scroll() { log.scrollTop = log.scrollHeight; }
-  function bot(html) { var d = document.createElement("div"); d.className = "as-m bot"; d.innerHTML = html; log.appendChild(d); scroll(); return d; }
-  function me(text) { var d = document.createElement("div"); d.className = "as-m me"; d.textContent = text; log.appendChild(d); scroll(); }
+  var history = []; // what the model sees: plain text only
+  function remember(role, text) { history.push({ role: role, text: String(text).slice(0, 800) }); if (history.length > 12) history = history.slice(-12); }
+  function bot(html) { var d = document.createElement("div"); d.className = "as-m bot"; d.innerHTML = html; log.appendChild(d); scroll(); remember("model", d.textContent); return d; }
+  function me(text) { var d = document.createElement("div"); d.className = "as-m me"; d.textContent = text; log.appendChild(d); scroll(); remember("user", text); }
   function chips(list) {
     // list: [label, action, value, isMain]
     var d = document.createElement("div"); d.className = "as-chips";
@@ -276,7 +293,7 @@
     var S = D.state;
     if (S.setup >= 3) return afterSetup();
     step = "start";
-    bot(esc(T.hello));
+    bot(esc(T.hello + (AI_URL ? T.helloAI : "")));
     chips([[T.doIt, "mode", "do", true], [T.suggest, "mode", "suggest"], [T.noIdea, "noidea", ""]]);
   }
   function askKind() {
@@ -366,10 +383,54 @@
     if (act === "next") return afterSetup();
     if (act === "tips") { bot(T.tipList.map(function (t) { return "• " + esc(t); }).join("<br>")); return afterSetup(); }
     if (act === "join") { location.href = "index.html#join"; return; }
+    if (act === "say") return askAI(label, true);
     if (act === "restart") { plan = { mode: null, kind: null, style: null, name: "", pal: null, own: null }; D.reset(); log.innerHTML = ""; return start(); }
   }
   function onText(text) {
+    // The guided steps that wait for a product list or a name stay on the device.
+    if (AI_URL && step !== "list" && step !== "name") return askAI(text);
     me(text);
+    rules(text);
+  }
+  function demoState() {
+    var S = D.state, left = D.tasks.filter(function (t) { return !S.tasks[t[0]]; });
+    return { built: S.setup >= 3, name: S.shop.name, kind: S.shop.kind, products: S.products.length, nextTask: left[0] ? left[0][1] : "" };
+  }
+  var busy = false;
+  function askAI(text, already) {
+    if (busy) return;
+    if (!already) me(text);
+    retireChips();
+    busy = true;
+    var wait = document.createElement("div"); wait.className = "as-m bot"; wait.setAttribute("aria-busy", "true"); wait.textContent = T.thinking; log.appendChild(wait); scroll();
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 25000);
+    fetch(AI_URL.replace(/\/$/, "") + "/chat", {
+      method: "POST", headers: { "content-type": "application/json" }, signal: ctl.signal,
+      body: JSON.stringify({ lang: EN ? "en" : "ar", messages: history.slice(-12), state: demoState() })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (a) { wait.remove(); busy = false; clearTimeout(timer); showAI(a); })
+      .catch(function () { wait.remove(); busy = false; clearTimeout(timer); rules(text); });
+  }
+  // The answer is checked again here: only known kinds, styles and demo tabs act.
+  function showAI(a) {
+    if (!a || typeof a.reply !== "string" || !a.reply) return bot(esc(T.didntGet));
+    bot(esc(a.reply.slice(0, 1200)));
+    var act = a.action;
+    if (act && act.type === "goto" && TASK_TARGETS.indexOf(act.target) >= 0) { location.hash = act.target; }
+    else if (act && (act.type === "build" || act.type === "show_plan") && act.plan && NAMES[act.plan.kind]) {
+      var p = act.plan, style = PAL[p.style] ? p.style : "simple";
+      var own = Array.isArray(p.products) ? p.products.filter(function (x) { return x && x.name && x.price > 0; }).slice(0, 20).map(function (x) { return [String(x.name).slice(0, 60), Number(x.price), Number(x.qty) || 10]; }) : [];
+      if (p.kind !== "other" || own.length) {
+        plan.kind = p.kind; plan.style = style; plan.pal = PAL[style][0];
+        plan.name = String(p.name || "").trim().slice(0, 40) || D.state.shop.name || NAMES[p.kind][style][0];
+        plan.own = own.length ? own : null; plan.free = undefined;
+        return showPlan(act.type === "build");
+      }
+    }
+    var cs = Array.isArray(a.chips) ? a.chips.filter(function (c) { return typeof c === "string" && c.trim(); }).slice(0, 3) : [];
+    if (cs.length) chips(cs.map(function (c) { return [c.slice(0, 40), "say", c.slice(0, 40)]; }));
+  }
+  function rules(text) {
     if (step === "list") {
       var rows = parseList(text);
       if (!rows.length) return bot(esc(T.otherBad));
@@ -409,5 +470,5 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) toggle(false); });
 
   // Exposed for tests only.
-  window.MatjarAssist = { open: function () { toggle(true); }, guessKind: guessKind, parseList: parseList, freeOverFor: freeOverFor };
+  window.MatjarAssist = { open: function () { toggle(true); }, guessKind: guessKind, parseList: parseList, freeOverFor: freeOverFor, ai: Boolean(AI_URL) };
 })();
