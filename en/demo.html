@@ -1053,9 +1053,29 @@ function syncShopperCart() { const v = shopperConv(); if (v) v.cart = S.cart.map
 function confirmInline(el) { if (el.dataset.sure) return true; el.dataset.sure = "1"; const t = el.textContent; el.textContent = "Sure? Tap again"; setTimeout(() => { if (el.isConnected) { el.textContent = t; delete el.dataset.sure; } }, 3000); return false; }
 
 { const t = new URLSearchParams(location.search).get("type"); if (t && S.setup === 0 && (SAMPLES[t] || t === "other")) { S.shop.kind = t; save(); } }
+// The store assistant (assist.js) builds a store through these same actions.
+window.MatjarDemo = {
+  get state() { return S; }, samples: SAMPLES, tasks: TASKS,
+  applyPlan(pl) {
+    S.shop.name = String(pl.name || S.shop.name || "").slice(0, 40); S.shop.kind = pl.kind || S.shop.kind;
+    if (pl.pal) { S.shop.p = pl.pal[0]; S.shop.a = pl.pal[1]; }
+    if (!S.products.length) {
+      if (pl.own && pl.own.length) pl.own.forEach(([n, pr, st]) => { if (pr > 0) S.products.push(mkProduct(String(n).slice(0, 60), "", [], st || 10, "", pr)); });
+      else if (SAMPLES[S.shop.kind]) SAMPLES[S.shop.kind].items.forEach(([n, c, o, st, de, pr, ex]) => S.products.push(mkProduct(n, c, o, st, de, pr, ex)));
+    }
+    seedKindExtras();
+    if (pl.freeOver > 0) S.offers.freeOver = pl.freeOver;
+    if (pl.code && !S.offers.codes.some(c => c.code === pl.code.code)) S.offers.codes.push({code:pl.code.code, pct:pl.code.pct, active:true});
+    if (S.setup < 3) { S.setup = 3; seedConvs(); seedOrders(); }
+    save(); location.hash = "store"; go(); toast("The assistant built your store! Try buying as a customer.");
+  },
+  reset() { localStorage.removeItem(KEY); S = blank(); storeSheet = null; curConv = null; location.hash = "setup"; go(); }
+};
+
 go();
 })();
 </script>
 <script>/* Light/dark toggle: remembered per visitor. */(function(){var b=document.querySelector('[data-theme-toggle]');if(!b)return;function label(){var l=document.documentElement.dataset.theme==='light';var t=l?'Dark mode':'Light mode';b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-pressed',String(l))}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('matjar-site-theme',n)}catch(e){}label()})})()</script>
+<script src="../assist.js"></script>
 </body>
 </html>
